@@ -1,0 +1,32 @@
+name: Import approved V7 handoff
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: beix-initial-import
+  cancel-in-progress: false
+
+jobs:
+  import:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and import the approved archive
+        run: python3 scripts/import_handoff.py
+      - name: Commit original source and references
+        run: |
+          git add -- prototype/ references/
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: import approved BEI-X V7 baseline"
+          git push origin HEAD:main
