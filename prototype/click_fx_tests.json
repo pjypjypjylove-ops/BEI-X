@@ -1,0 +1,256 @@
+{
+  "tests": [
+    {
+      "test": "desktop icons present",
+      "pass": true
+    },
+    {
+      "test": "effect blind_cord",
+      "pass": true
+    },
+    {
+      "test": "effect shelf_dome",
+      "pass": true
+    },
+    {
+      "test": "effect shelf_orrery",
+      "pass": true
+    },
+    {
+      "test": "effect standing_books",
+      "pass": true
+    },
+    {
+      "test": "effect headphones",
+      "pass": true
+    },
+    {
+      "test": "effect lp_albums",
+      "pass": true
+    },
+    {
+      "test": "effect lp_body",
+      "pass": true
+    },
+    {
+      "test": "effect lp_record",
+      "pass": true
+    },
+    {
+      "test": "effect lp_arm",
+      "pass": true
+    },
+    {
+      "test": "effect crt_frame",
+      "pass": true
+    },
+    {
+      "test": "effect lamp",
+      "pass": true
+    },
+    {
+      "test": "effect sticky_notes",
+      "pass": true
+    },
+    {
+      "test": "effect sticky_pink",
+      "pass": true
+    },
+    {
+      "test": "effect id_x",
+      "pass": true
+    },
+    {
+      "test": "effect id_beili",
+      "pass": true
+    },
+    {
+      "test": "effect display_tube",
+      "pass": true
+    },
+    {
+      "test": "effect right_papers",
+      "pass": true
+    },
+    {
+      "test": "effect blueprints",
+      "pass": true
+    },
+    {
+      "test": "effect mug_left",
+      "pass": true
+    },
+    {
+      "test": "effect mug_right",
+      "pass": true
+    },
+    {
+      "test": "effect cassette_player",
+      "pass": true
+    },
+    {
+      "test": "effect sticky_pad",
+      "pass": true
+    },
+    {
+      "test": "effect pen_notebook",
+      "pass": true
+    },
+    {
+      "test": "effect pen",
+      "pass": true
+    },
+    {
+      "test": "effect cassette_stack",
+      "pass": true
+    },
+    {
+      "test": "effect cassette_upper",
+      "pass": true
+    },
+    {
+      "test": "effect mouse_mat",
+      "pass": true
+    },
+    {
+      "test": "effect mouse",
+      "pass": true
+    },
+    {
+      "test": "effect keyboard",
+      "pass": true
+    },
+    {
+      "test": "keyboard click dispatch",
+      "pass": true
+    },
+    {
+      "test": "effect cleanup",
+      "pass": true
+    },
+    {
+      "test": "power and effect",
+      "pass": true
+    },
+    {
+      "test": "lamp original action",
+      "pass": true
+    },
+    {
+      "test": "card opens profile",
+      "pass": true
+    },
+    {
+      "test": "static doll still opens room",
+      "pass": true
+    },
+    {
+      "test": "album select and playback",
+      "pass": true
+    },
+    {
+      "test": "edit no click fx",
+      "pass": true
+    },
+    {
+      "test": "toggle disables effects",
+      "pass": true
+    },
+    {
+      "test": "rapid repeat single overlay",
+      "pass": true
+    },
+    {
+      "test": "hide cancels",
+      "pass": true
+    },
+    {
+      "test": "weather change",
+      "pass": true
+    },
+    {
+      "test": "zoom return",
+      "pass": true
+    },
+    {
+      "test": "reference disables effects",
+      "pass": true
+    },
+    {
+      "test": "reduced motion",
+      "pass": true
+    },
+    {
+      "test": "mobile no overflow",
+      "pass": true
+    },
+    {
+      "test": "mobile room open/close",
+      "pass": true
+    },
+    {
+      "test": "pointer keyboard",
+      "pass": true
+    },
+    {
+      "test": "pointer mouse",
+      "pass": true
+    },
+    {
+      "test": "pointer id_x",
+      "pass": true
+    },
+    {
+      "test": "pointer id_beili",
+      "pass": true
+    },
+    {
+      "test": "pointer lamp",
+      "pass": true
+    },
+    {
+      "test": "pointer cat",
+      "pass": true
+    },
+    {
+      "test": "pointer rabbit",
+      "pass": true
+    },
+    {
+      "test": "pointer lp_body",
+      "pass": true
+    },
+    {
+      "test": "pointer mug_left",
+      "pass": true
+    },
+    {
+      "test": "pointer mug_right",
+      "pass": true
+    },
+    {
+      "test": "pointer cassette_player",
+      "pass": true
+    },
+    {
+      "test": "pointer pen_notebook",
+      "pass": true
+    },
+    {
+      "test": "pointer blind_cord",
+      "pass": true
+    },
+    {
+      "test": "V4/V5 idle visual equality (fresh pages)",
+      "pass": true,
+      "changed_pixels": 0
+    }
+  ],
+  "passed": 61,
+  "failed": 0,
+  "page_errors": [],
+  "original_png_count": 261,
+  "effect_frames": 156,
+  "alpha_outside_source_pixels": 0,
+  "method": "Chromium set_content; effect lifecycle direct JS tests, selected physical pointer tests, separate fresh-page screenshot comparison. Real weather/audio/deployment not tested. A same-page document reload test caused duplicate lexical declarations and was rerun using fresh pages."
+}

@@ -1,0 +1,28 @@
+{
+  "visible_recomposition_mismatched_pixels": 0,
+  "reference_size": [
+    824,
+    464
+  ],
+  "layer_count": 33,
+  "contact_patch_count": 28,
+  "reconstructed_hidden_pixels": {
+    "crt_frame": 5575,
+    "lamp": 1209,
+    "lp_body": 3387,
+    "lp_record": 248,
+    "mouse_mat": 1454,
+    "pen_notebook": 716,
+    "blueprints": 1030
+  },
+  "all_layer_alpha_binary": true,
+  "room_source": "Room V2 script retained; existing prototype limitations retained",
+  "browser_tests": {
+    "passed": 32,
+    "failed": 0,
+    "page_errors": [],
+    "method": "Chromium via set_content; file and HTTP navigation blocked; localStorage shim and weather mock used. No live API or production deployment."
+  },
+  "record_frames": 60,
+  "room_assets_preserved": true
+}

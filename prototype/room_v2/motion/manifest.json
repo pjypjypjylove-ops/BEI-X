@@ -1,0 +1,694 @@
+{
+  "frame": [
+    64,
+    80
+  ],
+  "characters": {
+    "beili": {
+      "idle": {
+        "frames": [
+          {
+            "file": "motion/beili/idle/00.png",
+            "ms": 1600
+          }
+        ],
+        "loop": true
+      },
+      "blink": {
+        "frames": [
+          {
+            "file": "motion/beili/blink/00.png",
+            "ms": 1300
+          },
+          {
+            "file": "motion/beili/blink/01.png",
+            "ms": 70
+          },
+          {
+            "file": "motion/beili/blink/02.png",
+            "ms": 110
+          },
+          {
+            "file": "motion/beili/blink/03.png",
+            "ms": 70
+          },
+          {
+            "file": "motion/beili/blink/04.png",
+            "ms": 1600
+          }
+        ],
+        "loop": true
+      },
+      "walk_left": {
+        "frames": [
+          {
+            "file": "motion/beili/walk_left/00.png",
+            "ms": 125
+          },
+          {
+            "file": "motion/beili/walk_left/01.png",
+            "ms": 125
+          },
+          {
+            "file": "motion/beili/walk_left/02.png",
+            "ms": 125
+          },
+          {
+            "file": "motion/beili/walk_left/03.png",
+            "ms": 125
+          },
+          {
+            "file": "motion/beili/walk_left/04.png",
+            "ms": 125
+          },
+          {
+            "file": "motion/beili/walk_left/05.png",
+            "ms": 125
+          }
+        ],
+        "loop": true
+      },
+      "talk_left": {
+        "frames": [
+          {
+            "file": "motion/beili/talk_left/00.png",
+            "ms": 300
+          },
+          {
+            "file": "motion/beili/talk_left/01.png",
+            "ms": 160
+          },
+          {
+            "file": "motion/beili/talk_left/02.png",
+            "ms": 240
+          }
+        ],
+        "loop": true
+      },
+      "walk_right": {
+        "frames": [
+          {
+            "file": "motion/beili/walk_right/00.png",
+            "ms": 125
+          },
+          {
+            "file": "motion/beili/walk_right/01.png",
+            "ms": 125
+          },
+          {
+            "file": "motion/beili/walk_right/02.png",
+            "ms": 125
+          },
+          {
+            "file": "motion/beili/walk_right/03.png",
+            "ms": 125
+          },
+          {
+            "file": "motion/beili/walk_right/04.png",
+            "ms": 125
+          },
+          {
+            "file": "motion/beili/walk_right/05.png",
+            "ms": 125
+          }
+        ],
+        "loop": true
+      },
+      "talk_right": {
+        "frames": [
+          {
+            "file": "motion/beili/talk_right/00.png",
+            "ms": 300
+          },
+          {
+            "file": "motion/beili/talk_right/01.png",
+            "ms": 160
+          },
+          {
+            "file": "motion/beili/talk_right/02.png",
+            "ms": 240
+          }
+        ],
+        "loop": true
+      },
+      "sit": {
+        "frames": [
+          {
+            "file": "motion/beili/sit/00.png",
+            "ms": 1200
+          }
+        ],
+        "loop": true
+      },
+      "drowsy": {
+        "frames": [
+          {
+            "file": "motion/beili/drowsy/00.png",
+            "ms": 500
+          },
+          {
+            "file": "motion/beili/drowsy/01.png",
+            "ms": 450
+          },
+          {
+            "file": "motion/beili/drowsy/02.png",
+            "ms": 550
+          },
+          {
+            "file": "motion/beili/drowsy/03.png",
+            "ms": 300
+          }
+        ],
+        "loop": true
+      },
+      "sleep": {
+        "frames": [
+          {
+            "file": "motion/beili/sleep/00.png",
+            "ms": 1200
+          }
+        ],
+        "loop": true
+      },
+      "work": {
+        "frames": [
+          {
+            "file": "motion/beili/work/00.png",
+            "ms": 350
+          },
+          {
+            "file": "motion/beili/work/01.png",
+            "ms": 200
+          },
+          {
+            "file": "motion/beili/work/02.png",
+            "ms": 250
+          },
+          {
+            "file": "motion/beili/work/03.png",
+            "ms": 200
+          }
+        ],
+        "loop": true
+      },
+      "eat": {
+        "frames": [
+          {
+            "file": "motion/beili/eat/00.png",
+            "ms": 450
+          },
+          {
+            "file": "motion/beili/eat/01.png",
+            "ms": 450
+          },
+          {
+            "file": "motion/beili/eat/02.png",
+            "ms": 250
+          },
+          {
+            "file": "motion/beili/eat/03.png",
+            "ms": 350
+          }
+        ],
+        "loop": false
+      },
+      "happy": {
+        "frames": [
+          {
+            "file": "motion/beili/happy/00.png",
+            "ms": 320
+          },
+          {
+            "file": "motion/beili/happy/01.png",
+            "ms": 380
+          }
+        ],
+        "loop": false
+      },
+      "surprise": {
+        "frames": [
+          {
+            "file": "motion/beili/surprise/00.png",
+            "ms": 350
+          },
+          {
+            "file": "motion/beili/surprise/01.png",
+            "ms": 450
+          }
+        ],
+        "loop": false
+      },
+      "picked_up": {
+        "frames": [
+          {
+            "file": "motion/beili/picked_up/00.png",
+            "ms": 500
+          }
+        ],
+        "loop": false
+      },
+      "read": {
+        "frames": [
+          {
+            "file": "motion/beili/read/00.png",
+            "ms": 900
+          },
+          {
+            "file": "motion/beili/read/01.png",
+            "ms": 160
+          }
+        ],
+        "loop": true
+      },
+      "talk": {
+        "frames": [
+          {
+            "file": "motion/beili/talk/00.png",
+            "ms": 300
+          },
+          {
+            "file": "motion/beili/talk/01.png",
+            "ms": 160
+          },
+          {
+            "file": "motion/beili/talk/02.png",
+            "ms": 240
+          }
+        ],
+        "loop": true
+      },
+      "offer": {
+        "frames": [
+          {
+            "file": "motion/beili/offer/00.png",
+            "ms": 250
+          },
+          {
+            "file": "motion/beili/offer/01.png",
+            "ms": 450
+          },
+          {
+            "file": "motion/beili/offer/02.png",
+            "ms": 250
+          }
+        ],
+        "loop": false
+      },
+      "play": {
+        "frames": [
+          {
+            "file": "motion/beili/play/00.png",
+            "ms": 300
+          },
+          {
+            "file": "motion/beili/play/01.png",
+            "ms": 350
+          }
+        ],
+        "loop": true
+      },
+      "gift": {
+        "frames": [
+          {
+            "file": "motion/beili/gift/00.png",
+            "ms": 300
+          },
+          {
+            "file": "motion/beili/gift/01.png",
+            "ms": 250
+          },
+          {
+            "file": "motion/beili/gift/02.png",
+            "ms": 400
+          }
+        ],
+        "loop": false
+      }
+    },
+    "x": {
+      "idle": {
+        "frames": [
+          {
+            "file": "motion/x/idle/00.png",
+            "ms": 1600
+          }
+        ],
+        "loop": true
+      },
+      "blink": {
+        "frames": [
+          {
+            "file": "motion/x/blink/00.png",
+            "ms": 1300
+          },
+          {
+            "file": "motion/x/blink/01.png",
+            "ms": 70
+          },
+          {
+            "file": "motion/x/blink/02.png",
+            "ms": 110
+          },
+          {
+            "file": "motion/x/blink/03.png",
+            "ms": 70
+          },
+          {
+            "file": "motion/x/blink/04.png",
+            "ms": 1600
+          }
+        ],
+        "loop": true
+      },
+      "walk_left": {
+        "frames": [
+          {
+            "file": "motion/x/walk_left/00.png",
+            "ms": 125
+          },
+          {
+            "file": "motion/x/walk_left/01.png",
+            "ms": 125
+          },
+          {
+            "file": "motion/x/walk_left/02.png",
+            "ms": 125
+          },
+          {
+            "file": "motion/x/walk_left/03.png",
+            "ms": 125
+          },
+          {
+            "file": "motion/x/walk_left/04.png",
+            "ms": 125
+          },
+          {
+            "file": "motion/x/walk_left/05.png",
+            "ms": 125
+          }
+        ],
+        "loop": true
+      },
+      "talk_left": {
+        "frames": [
+          {
+            "file": "motion/x/talk_left/00.png",
+            "ms": 300
+          },
+          {
+            "file": "motion/x/talk_left/01.png",
+            "ms": 160
+          },
+          {
+            "file": "motion/x/talk_left/02.png",
+            "ms": 240
+          }
+        ],
+        "loop": true
+      },
+      "walk_right": {
+        "frames": [
+          {
+            "file": "motion/x/walk_right/00.png",
+            "ms": 125
+          },
+          {
+            "file": "motion/x/walk_right/01.png",
+            "ms": 125
+          },
+          {
+            "file": "motion/x/walk_right/02.png",
+            "ms": 125
+          },
+          {
+            "file": "motion/x/walk_right/03.png",
+            "ms": 125
+          },
+          {
+            "file": "motion/x/walk_right/04.png",
+            "ms": 125
+          },
+          {
+            "file": "motion/x/walk_right/05.png",
+            "ms": 125
+          }
+        ],
+        "loop": true
+      },
+      "talk_right": {
+        "frames": [
+          {
+            "file": "motion/x/talk_right/00.png",
+            "ms": 300
+          },
+          {
+            "file": "motion/x/talk_right/01.png",
+            "ms": 160
+          },
+          {
+            "file": "motion/x/talk_right/02.png",
+            "ms": 240
+          }
+        ],
+        "loop": true
+      },
+      "sit": {
+        "frames": [
+          {
+            "file": "motion/x/sit/00.png",
+            "ms": 1200
+          }
+        ],
+        "loop": true
+      },
+      "drowsy": {
+        "frames": [
+          {
+            "file": "motion/x/drowsy/00.png",
+            "ms": 500
+          },
+          {
+            "file": "motion/x/drowsy/01.png",
+            "ms": 450
+          },
+          {
+            "file": "motion/x/drowsy/02.png",
+            "ms": 550
+          },
+          {
+            "file": "motion/x/drowsy/03.png",
+            "ms": 300
+          }
+        ],
+        "loop": true
+      },
+      "sleep": {
+        "frames": [
+          {
+            "file": "motion/x/sleep/00.png",
+            "ms": 1200
+          }
+        ],
+        "loop": true
+      },
+      "work": {
+        "frames": [
+          {
+            "file": "motion/x/work/00.png",
+            "ms": 350
+          },
+          {
+            "file": "motion/x/work/01.png",
+            "ms": 200
+          },
+          {
+            "file": "motion/x/work/02.png",
+            "ms": 250
+          },
+          {
+            "file": "motion/x/work/03.png",
+            "ms": 200
+          }
+        ],
+        "loop": true
+      },
+      "eat": {
+        "frames": [
+          {
+            "file": "motion/x/eat/00.png",
+            "ms": 450
+          },
+          {
+            "file": "motion/x/eat/01.png",
+            "ms": 450
+          },
+          {
+            "file": "motion/x/eat/02.png",
+            "ms": 250
+          },
+          {
+            "file": "motion/x/eat/03.png",
+            "ms": 350
+          }
+        ],
+        "loop": false
+      },
+      "happy": {
+        "frames": [
+          {
+            "file": "motion/x/happy/00.png",
+            "ms": 320
+          },
+          {
+            "file": "motion/x/happy/01.png",
+            "ms": 380
+          }
+        ],
+        "loop": false
+      },
+      "surprise": {
+        "frames": [
+          {
+            "file": "motion/x/surprise/00.png",
+            "ms": 350
+          },
+          {
+            "file": "motion/x/surprise/01.png",
+            "ms": 450
+          }
+        ],
+        "loop": false
+      },
+      "picked_up": {
+        "frames": [
+          {
+            "file": "motion/x/picked_up/00.png",
+            "ms": 500
+          }
+        ],
+        "loop": false
+      },
+      "read": {
+        "frames": [
+          {
+            "file": "motion/x/read/00.png",
+            "ms": 900
+          },
+          {
+            "file": "motion/x/read/01.png",
+            "ms": 160
+          }
+        ],
+        "loop": true
+      },
+      "talk": {
+        "frames": [
+          {
+            "file": "motion/x/talk/00.png",
+            "ms": 300
+          },
+          {
+            "file": "motion/x/talk/01.png",
+            "ms": 160
+          },
+          {
+            "file": "motion/x/talk/02.png",
+            "ms": 240
+          }
+        ],
+        "loop": true
+      },
+      "offer": {
+        "frames": [
+          {
+            "file": "motion/x/offer/00.png",
+            "ms": 250
+          },
+          {
+            "file": "motion/x/offer/01.png",
+            "ms": 450
+          },
+          {
+            "file": "motion/x/offer/02.png",
+            "ms": 250
+          }
+        ],
+        "loop": false
+      },
+      "play": {
+        "frames": [
+          {
+            "file": "motion/x/play/00.png",
+            "ms": 300
+          },
+          {
+            "file": "motion/x/play/01.png",
+            "ms": 350
+          }
+        ],
+        "loop": true
+      },
+      "gift": {
+        "frames": [
+          {
+            "file": "motion/x/gift/00.png",
+            "ms": 300
+          },
+          {
+            "file": "motion/x/gift/01.png",
+            "ms": 250
+          },
+          {
+            "file": "motion/x/gift/02.png",
+            "ms": 400
+          }
+        ],
+        "loop": false
+      }
+    }
+  },
+  "pairs": {
+    "talk": {
+      "label": "마주 보고 대화",
+      "beili": "talk_right",
+      "x": "talk_left",
+      "duration": 3600
+    },
+    "research": {
+      "label": "함께 연구",
+      "beili": "work",
+      "x": "work",
+      "duration": 4200
+    },
+    "snack": {
+      "label": "함께 음료 마시기",
+      "beili": "eat",
+      "x": "eat",
+      "duration": 3000
+    },
+    "gift": {
+      "label": "선물 건네기",
+      "beili": "gift",
+      "x": "surprise",
+      "duration": 3000
+    },
+    "play": {
+      "label": "함께 퍼즐 놀이",
+      "beili": "play",
+      "x": "play",
+      "duration": 3800
+    },
+    "rest": {
+      "label": "함께 휴식",
+      "beili": "sit",
+      "x": "sit",
+      "duration": 3500
+    },
+    "greet": {
+      "label": "인사와 반응",
+      "beili": "offer",
+      "x": "happy",
+      "duration": 2400
+    }
+  }
+}

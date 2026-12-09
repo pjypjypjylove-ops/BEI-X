@@ -1,0 +1,22 @@
+{
+  "tests": {
+    "canvas_1280x720": true,
+    "24 items": true,
+    "음식": true,
+    "장난감": true,
+    "수집품": true,
+    "select": true,
+    "room switch": true,
+    "walk keyboard": true,
+    "close": true,
+    "mobile expand": true,
+    "mobile items": true,
+    "no page errors": true
+  },
+  "errors": [],
+  "scope": "Chromium set_content test; not backend, game effects, or deployment",
+  "items_verified": 24,
+  "binary_alpha_and_single_component": true,
+  "sheet_equal": true,
+  "original_character_pngs_unchanged": 30
+}

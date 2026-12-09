@@ -1,0 +1,829 @@
+{
+  "blind_cord": {
+    "effect": "pulse",
+    "frames": [
+      {
+        "file": "click_fx/blind_cord_00.png",
+        "ms": 65
+      },
+      {
+        "file": "click_fx/blind_cord_01.png",
+        "ms": 70
+      },
+      {
+        "file": "click_fx/blind_cord_02.png",
+        "ms": 85
+      },
+      {
+        "file": "click_fx/blind_cord_03.png",
+        "ms": 90
+      }
+    ],
+    "width": 12,
+    "height": 85
+  },
+  "shelf_dome": {
+    "effect": "glint",
+    "frames": [
+      {
+        "file": "click_fx/shelf_dome_00.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/shelf_dome_01.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/shelf_dome_02.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/shelf_dome_03.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/shelf_dome_04.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/shelf_dome_05.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/shelf_dome_06.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/shelf_dome_07.png",
+        "ms": 55
+      }
+    ],
+    "width": 53,
+    "height": 57
+  },
+  "shelf_orrery": {
+    "effect": "glint",
+    "frames": [
+      {
+        "file": "click_fx/shelf_orrery_00.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/shelf_orrery_01.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/shelf_orrery_02.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/shelf_orrery_03.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/shelf_orrery_04.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/shelf_orrery_05.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/shelf_orrery_06.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/shelf_orrery_07.png",
+        "ms": 55
+      }
+    ],
+    "width": 57,
+    "height": 59
+  },
+  "standing_books": {
+    "effect": "glint",
+    "frames": [
+      {
+        "file": "click_fx/standing_books_00.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/standing_books_01.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/standing_books_02.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/standing_books_03.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/standing_books_04.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/standing_books_05.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/standing_books_06.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/standing_books_07.png",
+        "ms": 55
+      }
+    ],
+    "width": 75,
+    "height": 107
+  },
+  "headphones": {
+    "effect": "glint",
+    "frames": [
+      {
+        "file": "click_fx/headphones_00.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/headphones_01.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/headphones_02.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/headphones_03.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/headphones_04.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/headphones_05.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/headphones_06.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/headphones_07.png",
+        "ms": 55
+      }
+    ],
+    "width": 62,
+    "height": 76
+  },
+  "lp_albums": {
+    "effect": "glint",
+    "frames": [
+      {
+        "file": "click_fx/lp_albums_00.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/lp_albums_01.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/lp_albums_02.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/lp_albums_03.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/lp_albums_04.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/lp_albums_05.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/lp_albums_06.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/lp_albums_07.png",
+        "ms": 55
+      }
+    ],
+    "width": 85,
+    "height": 117
+  },
+  "lp_body": {
+    "effect": "indicator",
+    "frames": [
+      {
+        "file": "click_fx/lp_body_00.png",
+        "ms": 70
+      },
+      {
+        "file": "click_fx/lp_body_01.png",
+        "ms": 85
+      },
+      {
+        "file": "click_fx/lp_body_02.png",
+        "ms": 95
+      },
+      {
+        "file": "click_fx/lp_body_03.png",
+        "ms": 100
+      }
+    ],
+    "width": 127,
+    "height": 117
+  },
+  "lp_record": {
+    "effect": "disc",
+    "frames": [
+      {
+        "file": "click_fx/lp_record_00.png",
+        "ms": 70
+      },
+      {
+        "file": "click_fx/lp_record_01.png",
+        "ms": 70
+      },
+      {
+        "file": "click_fx/lp_record_02.png",
+        "ms": 70
+      },
+      {
+        "file": "click_fx/lp_record_03.png",
+        "ms": 70
+      }
+    ],
+    "width": 89,
+    "height": 32
+  },
+  "lp_arm": {
+    "effect": "glint",
+    "frames": [
+      {
+        "file": "click_fx/lp_arm_00.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/lp_arm_01.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/lp_arm_02.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/lp_arm_03.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/lp_arm_04.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/lp_arm_05.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/lp_arm_06.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/lp_arm_07.png",
+        "ms": 55
+      }
+    ],
+    "width": 47,
+    "height": 38
+  },
+  "crt_frame": {
+    "effect": "indicator",
+    "frames": [
+      {
+        "file": "click_fx/crt_frame_00.png",
+        "ms": 70
+      },
+      {
+        "file": "click_fx/crt_frame_01.png",
+        "ms": 85
+      },
+      {
+        "file": "click_fx/crt_frame_02.png",
+        "ms": 95
+      },
+      {
+        "file": "click_fx/crt_frame_03.png",
+        "ms": 100
+      }
+    ],
+    "width": 275,
+    "height": 221
+  },
+  "lamp": {
+    "effect": "lamp",
+    "frames": [
+      {
+        "file": "click_fx/lamp_00.png",
+        "ms": 80
+      },
+      {
+        "file": "click_fx/lamp_01.png",
+        "ms": 85
+      },
+      {
+        "file": "click_fx/lamp_02.png",
+        "ms": 95
+      },
+      {
+        "file": "click_fx/lamp_03.png",
+        "ms": 100
+      }
+    ],
+    "width": 203,
+    "height": 240
+  },
+  "sticky_notes": {
+    "effect": "paper",
+    "frames": [
+      {
+        "file": "click_fx/sticky_notes_00.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/sticky_notes_01.png",
+        "ms": 65
+      },
+      {
+        "file": "click_fx/sticky_notes_02.png",
+        "ms": 75
+      },
+      {
+        "file": "click_fx/sticky_notes_03.png",
+        "ms": 85
+      }
+    ],
+    "width": 38,
+    "height": 35
+  },
+  "sticky_pink": {
+    "effect": "paper",
+    "frames": [
+      {
+        "file": "click_fx/sticky_pink_00.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/sticky_pink_01.png",
+        "ms": 65
+      },
+      {
+        "file": "click_fx/sticky_pink_02.png",
+        "ms": 75
+      },
+      {
+        "file": "click_fx/sticky_pink_03.png",
+        "ms": 85
+      }
+    ],
+    "width": 30,
+    "height": 25
+  },
+  "id_x": {
+    "effect": "glint",
+    "frames": [
+      {
+        "file": "click_fx/id_x_00.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/id_x_01.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/id_x_02.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/id_x_03.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/id_x_04.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/id_x_05.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/id_x_06.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/id_x_07.png",
+        "ms": 55
+      }
+    ],
+    "width": 41,
+    "height": 83
+  },
+  "id_beili": {
+    "effect": "glint",
+    "frames": [
+      {
+        "file": "click_fx/id_beili_00.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/id_beili_01.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/id_beili_02.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/id_beili_03.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/id_beili_04.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/id_beili_05.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/id_beili_06.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/id_beili_07.png",
+        "ms": 55
+      }
+    ],
+    "width": 41,
+    "height": 84
+  },
+  "display_tube": {
+    "effect": "pulse",
+    "frames": [
+      {
+        "file": "click_fx/display_tube_00.png",
+        "ms": 65
+      },
+      {
+        "file": "click_fx/display_tube_01.png",
+        "ms": 70
+      },
+      {
+        "file": "click_fx/display_tube_02.png",
+        "ms": 85
+      },
+      {
+        "file": "click_fx/display_tube_03.png",
+        "ms": 90
+      }
+    ],
+    "width": 25,
+    "height": 79
+  },
+  "right_papers": {
+    "effect": "paper",
+    "frames": [
+      {
+        "file": "click_fx/right_papers_00.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/right_papers_01.png",
+        "ms": 65
+      },
+      {
+        "file": "click_fx/right_papers_02.png",
+        "ms": 75
+      },
+      {
+        "file": "click_fx/right_papers_03.png",
+        "ms": 85
+      }
+    ],
+    "width": 75,
+    "height": 49
+  },
+  "blueprints": {
+    "effect": "paper",
+    "frames": [
+      {
+        "file": "click_fx/blueprints_00.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/blueprints_01.png",
+        "ms": 65
+      },
+      {
+        "file": "click_fx/blueprints_02.png",
+        "ms": 75
+      },
+      {
+        "file": "click_fx/blueprints_03.png",
+        "ms": 85
+      }
+    ],
+    "width": 204,
+    "height": 79
+  },
+  "mug_left": {
+    "effect": "ripple",
+    "frames": [
+      {
+        "file": "click_fx/mug_left_00.png",
+        "ms": 75
+      },
+      {
+        "file": "click_fx/mug_left_01.png",
+        "ms": 75
+      },
+      {
+        "file": "click_fx/mug_left_02.png",
+        "ms": 85
+      },
+      {
+        "file": "click_fx/mug_left_03.png",
+        "ms": 90
+      }
+    ],
+    "width": 65,
+    "height": 58
+  },
+  "mug_right": {
+    "effect": "ripple",
+    "frames": [
+      {
+        "file": "click_fx/mug_right_00.png",
+        "ms": 75
+      },
+      {
+        "file": "click_fx/mug_right_01.png",
+        "ms": 75
+      },
+      {
+        "file": "click_fx/mug_right_02.png",
+        "ms": 85
+      },
+      {
+        "file": "click_fx/mug_right_03.png",
+        "ms": 90
+      }
+    ],
+    "width": 63,
+    "height": 53
+  },
+  "cassette_player": {
+    "effect": "indicator",
+    "frames": [
+      {
+        "file": "click_fx/cassette_player_00.png",
+        "ms": 70
+      },
+      {
+        "file": "click_fx/cassette_player_01.png",
+        "ms": 85
+      },
+      {
+        "file": "click_fx/cassette_player_02.png",
+        "ms": 95
+      },
+      {
+        "file": "click_fx/cassette_player_03.png",
+        "ms": 100
+      }
+    ],
+    "width": 63,
+    "height": 49
+  },
+  "sticky_pad": {
+    "effect": "paper",
+    "frames": [
+      {
+        "file": "click_fx/sticky_pad_00.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/sticky_pad_01.png",
+        "ms": 65
+      },
+      {
+        "file": "click_fx/sticky_pad_02.png",
+        "ms": 75
+      },
+      {
+        "file": "click_fx/sticky_pad_03.png",
+        "ms": 85
+      }
+    ],
+    "width": 53,
+    "height": 25
+  },
+  "pen_notebook": {
+    "effect": "glint",
+    "frames": [
+      {
+        "file": "click_fx/pen_notebook_00.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/pen_notebook_01.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/pen_notebook_02.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/pen_notebook_03.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/pen_notebook_04.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/pen_notebook_05.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/pen_notebook_06.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/pen_notebook_07.png",
+        "ms": 55
+      }
+    ],
+    "width": 148,
+    "height": 76
+  },
+  "pen": {
+    "effect": "glint",
+    "frames": [
+      {
+        "file": "click_fx/pen_00.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/pen_01.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/pen_02.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/pen_03.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/pen_04.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/pen_05.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/pen_06.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/pen_07.png",
+        "ms": 55
+      }
+    ],
+    "width": 69,
+    "height": 43
+  },
+  "cassette_stack": {
+    "effect": "pulse",
+    "frames": [
+      {
+        "file": "click_fx/cassette_stack_00.png",
+        "ms": 65
+      },
+      {
+        "file": "click_fx/cassette_stack_01.png",
+        "ms": 70
+      },
+      {
+        "file": "click_fx/cassette_stack_02.png",
+        "ms": 85
+      },
+      {
+        "file": "click_fx/cassette_stack_03.png",
+        "ms": 90
+      }
+    ],
+    "width": 80,
+    "height": 55
+  },
+  "cassette_upper": {
+    "effect": "disc",
+    "frames": [
+      {
+        "file": "click_fx/cassette_upper_00.png",
+        "ms": 70
+      },
+      {
+        "file": "click_fx/cassette_upper_01.png",
+        "ms": 70
+      },
+      {
+        "file": "click_fx/cassette_upper_02.png",
+        "ms": 70
+      },
+      {
+        "file": "click_fx/cassette_upper_03.png",
+        "ms": 70
+      }
+    ],
+    "width": 68,
+    "height": 24
+  },
+  "mouse_mat": {
+    "effect": "paper",
+    "frames": [
+      {
+        "file": "click_fx/mouse_mat_00.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/mouse_mat_01.png",
+        "ms": 65
+      },
+      {
+        "file": "click_fx/mouse_mat_02.png",
+        "ms": 75
+      },
+      {
+        "file": "click_fx/mouse_mat_03.png",
+        "ms": 85
+      }
+    ],
+    "width": 123,
+    "height": 51
+  },
+  "mouse": {
+    "effect": "press",
+    "frames": [
+      {
+        "file": "click_fx/mouse_00.png",
+        "ms": 65
+      },
+      {
+        "file": "click_fx/mouse_01.png",
+        "ms": 75
+      },
+      {
+        "file": "click_fx/mouse_02.png",
+        "ms": 80
+      },
+      {
+        "file": "click_fx/mouse_03.png",
+        "ms": 80
+      }
+    ],
+    "width": 47,
+    "height": 41
+  },
+  "keyboard": {
+    "effect": "keys",
+    "frames": [
+      {
+        "file": "click_fx/keyboard_00.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/keyboard_01.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/keyboard_02.png",
+        "ms": 55
+      },
+      {
+        "file": "click_fx/keyboard_03.png",
+        "ms": 65
+      }
+    ],
+    "width": 233,
+    "height": 53
+  }
+}

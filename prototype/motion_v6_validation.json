@@ -1,0 +1,195 @@
+{
+  "motion_types_per_character": 19,
+  "motion_types_total": 38,
+  "frames_total": 112,
+  "pair_sequences": 7,
+  "original_png_total": 420,
+  "original_png_unchanged": 420,
+  "frame_checks": {
+    "beili/idle": {
+      "frames": 1,
+      "unique": 1
+    },
+    "beili/blink": {
+      "frames": 5,
+      "unique": 3
+    },
+    "beili/walk_left": {
+      "frames": 6,
+      "unique": 6
+    },
+    "beili/talk_left": {
+      "frames": 3,
+      "unique": 2
+    },
+    "beili/walk_right": {
+      "frames": 6,
+      "unique": 6
+    },
+    "beili/talk_right": {
+      "frames": 3,
+      "unique": 2
+    },
+    "beili/sit": {
+      "frames": 1,
+      "unique": 1
+    },
+    "beili/drowsy": {
+      "frames": 4,
+      "unique": 3
+    },
+    "beili/sleep": {
+      "frames": 1,
+      "unique": 1
+    },
+    "beili/work": {
+      "frames": 4,
+      "unique": 3
+    },
+    "beili/eat": {
+      "frames": 4,
+      "unique": 3
+    },
+    "beili/happy": {
+      "frames": 2,
+      "unique": 2
+    },
+    "beili/surprise": {
+      "frames": 2,
+      "unique": 2
+    },
+    "beili/picked_up": {
+      "frames": 1,
+      "unique": 1
+    },
+    "beili/read": {
+      "frames": 2,
+      "unique": 2
+    },
+    "beili/talk": {
+      "frames": 3,
+      "unique": 2
+    },
+    "beili/offer": {
+      "frames": 3,
+      "unique": 2
+    },
+    "beili/play": {
+      "frames": 2,
+      "unique": 2
+    },
+    "beili/gift": {
+      "frames": 3,
+      "unique": 2
+    },
+    "x/idle": {
+      "frames": 1,
+      "unique": 1
+    },
+    "x/blink": {
+      "frames": 5,
+      "unique": 3
+    },
+    "x/walk_left": {
+      "frames": 6,
+      "unique": 6
+    },
+    "x/talk_left": {
+      "frames": 3,
+      "unique": 2
+    },
+    "x/walk_right": {
+      "frames": 6,
+      "unique": 6
+    },
+    "x/talk_right": {
+      "frames": 3,
+      "unique": 2
+    },
+    "x/sit": {
+      "frames": 1,
+      "unique": 1
+    },
+    "x/drowsy": {
+      "frames": 4,
+      "unique": 3
+    },
+    "x/sleep": {
+      "frames": 1,
+      "unique": 1
+    },
+    "x/work": {
+      "frames": 4,
+      "unique": 3
+    },
+    "x/eat": {
+      "frames": 4,
+      "unique": 3
+    },
+    "x/happy": {
+      "frames": 2,
+      "unique": 2
+    },
+    "x/surprise": {
+      "frames": 2,
+      "unique": 2
+    },
+    "x/picked_up": {
+      "frames": 1,
+      "unique": 1
+    },
+    "x/read": {
+      "frames": 2,
+      "unique": 2
+    },
+    "x/talk": {
+      "frames": 3,
+      "unique": 2
+    },
+    "x/offer": {
+      "frames": 3,
+      "unique": 2
+    },
+    "x/play": {
+      "frames": 2,
+      "unique": 2
+    },
+    "x/gift": {
+      "frames": 3,
+      "unique": 2
+    }
+  },
+  "browser_checks": {
+    "pair_talk": true,
+    "pair_research": true,
+    "pair_snack": true,
+    "pair_gift": true,
+    "pair_play": true,
+    "pair_rest": true,
+    "pair_greet": true,
+    "beili_sit": true,
+    "beili_drowsy": true,
+    "beili_sleep": true,
+    "beili_work": true,
+    "beili_eat": true,
+    "beili_blink": true,
+    "x_sit": true,
+    "x_drowsy": true,
+    "x_sleep": true,
+    "x_work": true,
+    "x_eat": true,
+    "x_blink": true,
+    "inventory": true,
+    "close": true
+  },
+  "browser_errors": [],
+  "browser_method": "Chromium set_content; file:// blocked by environment",
+  "limitations": [
+    "Existing core walking frames retained, not reanimated.",
+    "Sleep uses a seated nap pose; no bed-specific lying pose.",
+    "Eat uses a cup-drinking pose; no separate solid-food animation.",
+    "Picked_up is a single expression frame, not a wired drag action.",
+    "Pair dialogue is visual only; no API, inventory transfer, or autonomous behavior.",
+    "Original V5 full regression suite not re-run; only listed checks."
+  ]
+}

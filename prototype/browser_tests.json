@@ -1,0 +1,136 @@
+{
+  "results": [
+    {
+      "test": "10 desktop icons",
+      "pass": true
+    },
+    {
+      "test": "reference view",
+      "pass": true
+    },
+    {
+      "test": "Profile open and close",
+      "pass": true
+    },
+    {
+      "test": "Gallery open and close",
+      "pass": true
+    },
+    {
+      "test": "Log open and close",
+      "pass": true
+    },
+    {
+      "test": "Archive open and close",
+      "pass": true
+    },
+    {
+      "test": "Guestbook open and close",
+      "pass": true
+    },
+    {
+      "test": "Music open and close",
+      "pass": true
+    },
+    {
+      "test": "Settings open and close",
+      "pass": true
+    },
+    {
+      "test": "Calendar open and close",
+      "pass": true
+    },
+    {
+      "test": "Trash open and close",
+      "pass": true
+    },
+    {
+      "test": "Room open and close",
+      "pass": true
+    },
+    {
+      "test": "CRT on/off",
+      "pass": true
+    },
+    {
+      "test": "lamp toggle",
+      "pass": true
+    },
+    {
+      "test": "physical X card",
+      "pass": true
+    },
+    {
+      "test": "physical Beili card",
+      "pass": true
+    },
+    {
+      "test": "room from cat",
+      "pass": true
+    },
+    {
+      "test": "room from rabbit",
+      "pass": true
+    },
+    {
+      "test": "Room three presets / character movement / inventory / edit / reset",
+      "pass": true
+    },
+    {
+      "test": "LP selection",
+      "pass": true
+    },
+    {
+      "test": "LP next and previous",
+      "pass": true
+    },
+    {
+      "test": "LP play/pause (without audio)",
+      "pass": true
+    },
+    {
+      "test": "four time states",
+      "pass": true
+    },
+    {
+      "test": "five weather states",
+      "pass": true
+    },
+    {
+      "test": "auto weather API mocked",
+      "pass": true
+    },
+    {
+      "test": "auto time",
+      "pass": true
+    },
+    {
+      "test": "independent layer hide/reset",
+      "pass": true
+    },
+    {
+      "test": "hide all and restore",
+      "pass": true
+    },
+    {
+      "test": "monitor expand/return",
+      "pass": true
+    },
+    {
+      "test": "desk drag and reset",
+      "pass": true
+    },
+    {
+      "test": "mobile no horizontal overflow",
+      "pass": true
+    },
+    {
+      "test": "mobile Room auto expand",
+      "pass": true
+    }
+  ],
+  "passed": 32,
+  "failed": 0,
+  "page_errors": [],
+  "method": "Chromium via set_content; file and HTTP navigation blocked; localStorage shim and weather mock used. No live API or production deployment."
+}

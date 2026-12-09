@@ -1,0 +1,20 @@
+{
+  "browser": "Chromium set_content; in-memory storage shim",
+  "tests": {
+    "CRT Room launch": true,
+    "expand": true,
+    "3 room tabs": true,
+    "walk": true,
+    "furniture action anchor": true,
+    "furniture drag": true,
+    "layout persistence": true,
+    "reset": true,
+    "close": true,
+    "static plush entry points": true,
+    "environment state sync": true,
+    "mobile auto enlargement": true,
+    "no page errors": true
+  },
+  "default_recomposition": "pixel identical outside window for all three presets",
+  "notes": "Tested only local environment switching, no live API or finished action animation."
+}

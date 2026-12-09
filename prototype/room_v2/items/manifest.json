@@ -1,0 +1,296 @@
+{
+  "size": [
+    32,
+    32
+  ],
+  "items": [
+    {
+      "id": "tea",
+      "label": "홍차",
+      "category": "food",
+      "file": "items/tea.png",
+      "cell": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "id": "coffee",
+      "label": "커피",
+      "category": "food",
+      "file": "items/coffee.png",
+      "cell": [
+        32,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "id": "sandwich",
+      "label": "샌드위치",
+      "category": "food",
+      "file": "items/sandwich.png",
+      "cell": [
+        64,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "id": "cake",
+      "label": "딸기 케이크",
+      "category": "food",
+      "file": "items/cake.png",
+      "cell": [
+        96,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "id": "cookies",
+      "label": "쿠키",
+      "category": "food",
+      "file": "items/cookies.png",
+      "cell": [
+        128,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "id": "pudding",
+      "label": "푸딩",
+      "category": "food",
+      "file": "items/pudding.png",
+      "cell": [
+        160,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "id": "chocolate",
+      "label": "초콜릿",
+      "category": "food",
+      "file": "items/chocolate.png",
+      "cell": [
+        0,
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "id": "apple",
+      "label": "사과",
+      "category": "food",
+      "file": "items/apple.png",
+      "cell": [
+        32,
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "id": "bread",
+      "label": "빵",
+      "category": "food",
+      "file": "items/bread.png",
+      "cell": [
+        64,
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "id": "strawberry_milk",
+      "label": "딸기우유",
+      "category": "food",
+      "file": "items/strawberry_milk.png",
+      "cell": [
+        96,
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "id": "soup",
+      "label": "수프",
+      "category": "food",
+      "file": "items/soup.png",
+      "cell": [
+        128,
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "id": "candy",
+      "label": "사탕",
+      "category": "food",
+      "file": "items/candy.png",
+      "cell": [
+        160,
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "id": "rabbit_toy",
+      "label": "토끼 인형",
+      "category": "toy",
+      "file": "items/rabbit_toy.png",
+      "cell": [
+        0,
+        64,
+        32,
+        32
+      ]
+    },
+    {
+      "id": "cat_toy",
+      "label": "고양이 인형",
+      "category": "toy",
+      "file": "items/cat_toy.png",
+      "cell": [
+        32,
+        64,
+        32,
+        32
+      ]
+    },
+    {
+      "id": "gear",
+      "label": "톱니바퀴",
+      "category": "toy",
+      "file": "items/gear.png",
+      "cell": [
+        64,
+        64,
+        32,
+        32
+      ]
+    },
+    {
+      "id": "robot",
+      "label": "태엽 로봇",
+      "category": "toy",
+      "file": "items/robot.png",
+      "cell": [
+        96,
+        64,
+        32,
+        32
+      ]
+    },
+    {
+      "id": "cube",
+      "label": "퍼즐 큐브",
+      "category": "toy",
+      "file": "items/cube.png",
+      "cell": [
+        128,
+        64,
+        32,
+        32
+      ]
+    },
+    {
+      "id": "ball",
+      "label": "공",
+      "category": "toy",
+      "file": "items/ball.png",
+      "cell": [
+        160,
+        64,
+        32,
+        32
+      ]
+    },
+    {
+      "id": "crystal",
+      "label": "수정",
+      "category": "collectible",
+      "file": "items/crystal.png",
+      "cell": [
+        0,
+        96,
+        32,
+        32
+      ]
+    },
+    {
+      "id": "terrarium",
+      "label": "테라리움",
+      "category": "collectible",
+      "file": "items/terrarium.png",
+      "cell": [
+        32,
+        96,
+        32,
+        32
+      ]
+    },
+    {
+      "id": "record",
+      "label": "레코드",
+      "category": "collectible",
+      "file": "items/record.png",
+      "cell": [
+        64,
+        96,
+        32,
+        32
+      ]
+    },
+    {
+      "id": "notebook",
+      "label": "수첩",
+      "category": "collectible",
+      "file": "items/notebook.png",
+      "cell": [
+        96,
+        96,
+        32,
+        32
+      ]
+    },
+    {
+      "id": "butterfly",
+      "label": "나비 장식",
+      "category": "collectible",
+      "file": "items/butterfly.png",
+      "cell": [
+        128,
+        96,
+        32,
+        32
+      ]
+    },
+    {
+      "id": "bear_charm",
+      "label": "곰돌이 장식",
+      "category": "collectible",
+      "file": "items/bear_charm.png",
+      "cell": [
+        160,
+        96,
+        32,
+        32
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "checks": {
+    "room open": true,
+    "care panel": true,
+    "auto toggle": true,
+    "close care": true,
+    "food use": true,
+    "toy nonconsumption": true,
+    "separate character state": true,
+    "dialogue": true,
+    "pair action": true,
+    "persistence": true,
+    "reopen and refill": true,
+    "personality controls": true,
+    "auto manual trigger": true,
+    "room tab change": true,
+    "room close": true,
+    "desktop ten icons": true,
+    "gallery opens": true,
+    "mobile panel": true,
+    "V6 original PNG byte-identical": true
+  },
+  "page_errors": [],
+  "original_png_count": 575
+}

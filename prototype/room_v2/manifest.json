@@ -1,0 +1,627 @@
+{
+  "canvas": [
+    320,
+    180
+  ],
+  "characters": {
+    "source": "BEI-X_core_v4.zip",
+    "frame": [
+      64,
+      80
+    ],
+    "display": [
+      38,
+      48
+    ]
+  },
+  "rooms": {
+    "shared": {
+      "reference": "rooms/shared_reference.png",
+      "background": "rooms/shared_base.png",
+      "window": [
+        205,
+        28,
+        62,
+        36
+      ],
+      "furniture": [
+        {
+          "id": "rug",
+          "label": "러그",
+          "action": "decorate",
+          "file": "furniture/shared_rug.png",
+          "rect": [
+            88,
+            115,
+            127,
+            19
+          ],
+          "anchor": [
+            151,
+            142
+          ],
+          "collision": [
+            88,
+            125,
+            127,
+            9
+          ],
+          "z": 0,
+          "movable": true
+        },
+        {
+          "id": "shelf",
+          "label": "선반",
+          "action": "read",
+          "file": "furniture/shared_shelf.png",
+          "rect": [
+            9,
+            7,
+            63,
+            112
+          ],
+          "anchor": [
+            40,
+            138
+          ],
+          "collision": [
+            9,
+            110,
+            63,
+            9
+          ],
+          "z": 10,
+          "movable": true
+        },
+        {
+          "id": "lamp",
+          "label": "스탠드",
+          "action": "light",
+          "file": "furniture/shared_lamp.png",
+          "rect": [
+            67,
+            49,
+            38,
+            71
+          ],
+          "anchor": [
+            86,
+            138
+          ],
+          "collision": [
+            67,
+            111,
+            38,
+            9
+          ],
+          "z": 10,
+          "movable": true
+        },
+        {
+          "id": "lounge",
+          "label": "소파와 테이블",
+          "action": "rest",
+          "file": "furniture/shared_lounge.png",
+          "rect": [
+            94,
+            69,
+            106,
+            60
+          ],
+          "anchor": [
+            147,
+            138
+          ],
+          "collision": [
+            94,
+            120,
+            106,
+            9
+          ],
+          "z": 10,
+          "movable": true
+        },
+        {
+          "id": "cabinet",
+          "label": "수납장과 전시품",
+          "action": "storage",
+          "file": "furniture/shared_cabinet.png",
+          "rect": [
+            201,
+            52,
+            50,
+            67
+          ],
+          "anchor": [
+            226,
+            138
+          ],
+          "collision": [
+            201,
+            110,
+            50,
+            9
+          ],
+          "z": 10,
+          "movable": true
+        },
+        {
+          "id": "cart",
+          "label": "실험 카트",
+          "action": "research",
+          "file": "furniture/shared_cart.png",
+          "rect": [
+            253,
+            62,
+            46,
+            59
+          ],
+          "anchor": [
+            276,
+            138
+          ],
+          "collision": [
+            253,
+            112,
+            46,
+            9
+          ],
+          "z": 10,
+          "movable": true
+        },
+        {
+          "id": "crate",
+          "label": "상자",
+          "action": "storage",
+          "file": "furniture/shared_crate.png",
+          "rect": [
+            0,
+            99,
+            32,
+            28
+          ],
+          "anchor": [
+            20,
+            138
+          ],
+          "collision": [
+            0,
+            118,
+            32,
+            9
+          ],
+          "z": 10,
+          "movable": true
+        },
+        {
+          "id": "plant",
+          "label": "화분",
+          "action": "water",
+          "file": "furniture/shared_plant.png",
+          "rect": [
+            293,
+            79,
+            27,
+            47
+          ],
+          "anchor": [
+            300,
+            138
+          ],
+          "collision": [
+            293,
+            117,
+            27,
+            9
+          ],
+          "z": 10,
+          "movable": true
+        }
+      ],
+      "walkBand": [
+        20,
+        138,
+        300,
+        157
+      ],
+      "spawn": [
+        105,
+        151
+      ]
+    },
+    "beili": {
+      "reference": "rooms/beili_reference.png",
+      "background": "rooms/beili_base.png",
+      "window": [
+        205,
+        28,
+        62,
+        36
+      ],
+      "furniture": [
+        {
+          "id": "rug",
+          "label": "토끼 러그",
+          "action": "decorate",
+          "file": "furniture/beili_rug.png",
+          "rect": [
+            63,
+            123,
+            115,
+            15
+          ],
+          "anchor": [
+            120,
+            146
+          ],
+          "collision": [
+            63,
+            129,
+            115,
+            9
+          ],
+          "z": 0,
+          "movable": true
+        },
+        {
+          "id": "shelf",
+          "label": "책장",
+          "action": "read",
+          "file": "furniture/beili_shelf.png",
+          "rect": [
+            9,
+            7,
+            47,
+            118
+          ],
+          "anchor": [
+            32,
+            138
+          ],
+          "collision": [
+            9,
+            116,
+            47,
+            9
+          ],
+          "z": 10,
+          "movable": true
+        },
+        {
+          "id": "bed",
+          "label": "침대",
+          "action": "sleep",
+          "file": "furniture/beili_bed.png",
+          "rect": [
+            65,
+            74,
+            95,
+            51
+          ],
+          "anchor": [
+            112,
+            138
+          ],
+          "collision": [
+            65,
+            116,
+            95,
+            9
+          ],
+          "z": 10,
+          "movable": true
+        },
+        {
+          "id": "nightstand",
+          "label": "협탁과 조명",
+          "action": "light",
+          "file": "furniture/beili_nightstand.png",
+          "rect": [
+            159,
+            78,
+            34,
+            46
+          ],
+          "anchor": [
+            176,
+            138
+          ],
+          "collision": [
+            159,
+            115,
+            34,
+            9
+          ],
+          "z": 10,
+          "movable": true
+        },
+        {
+          "id": "vanity",
+          "label": "화장대와 의자",
+          "action": "work",
+          "file": "furniture/beili_vanity.png",
+          "rect": [
+            201,
+            64,
+            77,
+            65
+          ],
+          "anchor": [
+            239,
+            138
+          ],
+          "collision": [
+            201,
+            120,
+            77,
+            9
+          ],
+          "z": 10,
+          "movable": true
+        },
+        {
+          "id": "cart",
+          "label": "수납 카트",
+          "action": "storage",
+          "file": "furniture/beili_cart.png",
+          "rect": [
+            280,
+            56,
+            36,
+            69
+          ],
+          "anchor": [
+            298,
+            138
+          ],
+          "collision": [
+            280,
+            116,
+            36,
+            9
+          ],
+          "z": 10,
+          "movable": true
+        }
+      ],
+      "walkBand": [
+        20,
+        138,
+        300,
+        157
+      ],
+      "spawn": [
+        113,
+        151
+      ]
+    },
+    "x": {
+      "reference": "rooms/x_reference.png",
+      "background": "rooms/x_base.png",
+      "window": [
+        211,
+        28,
+        58,
+        35
+      ],
+      "furniture": [
+        {
+          "id": "rug",
+          "label": "민트 러그",
+          "action": "decorate",
+          "file": "furniture/x_rug.png",
+          "rect": [
+            99,
+            121,
+            124,
+            15
+          ],
+          "anchor": [
+            161,
+            144
+          ],
+          "collision": [
+            99,
+            127,
+            124,
+            9
+          ],
+          "z": 0,
+          "movable": true
+        },
+        {
+          "id": "shelf",
+          "label": "선반",
+          "action": "read",
+          "file": "furniture/x_shelf.png",
+          "rect": [
+            9,
+            7,
+            57,
+            115
+          ],
+          "anchor": [
+            37,
+            138
+          ],
+          "collision": [
+            9,
+            113,
+            57,
+            9
+          ],
+          "z": 10,
+          "movable": true
+        },
+        {
+          "id": "bed",
+          "label": "침대",
+          "action": "sleep",
+          "file": "furniture/x_bed.png",
+          "rect": [
+            67,
+            78,
+            56,
+            44
+          ],
+          "anchor": [
+            95,
+            138
+          ],
+          "collision": [
+            67,
+            113,
+            56,
+            9
+          ],
+          "z": 10,
+          "movable": true
+        },
+        {
+          "id": "workbench",
+          "label": "연구 책상과 의자",
+          "action": "work",
+          "file": "furniture/x_workbench.png",
+          "rect": [
+            120,
+            62,
+            88,
+            64
+          ],
+          "anchor": [
+            164,
+            138
+          ],
+          "collision": [
+            120,
+            117,
+            88,
+            9
+          ],
+          "z": 10,
+          "movable": true
+        },
+        {
+          "id": "cabinet",
+          "label": "수납장과 전시품",
+          "action": "storage",
+          "file": "furniture/x_cabinet.png",
+          "rect": [
+            211,
+            70,
+            44,
+            52
+          ],
+          "anchor": [
+            233,
+            138
+          ],
+          "collision": [
+            211,
+            113,
+            44,
+            9
+          ],
+          "z": 10,
+          "movable": true
+        },
+        {
+          "id": "cart",
+          "label": "실험 카트",
+          "action": "research",
+          "file": "furniture/x_cart.png",
+          "rect": [
+            256,
+            68,
+            39,
+            53
+          ],
+          "anchor": [
+            275,
+            138
+          ],
+          "collision": [
+            256,
+            112,
+            39,
+            9
+          ],
+          "z": 10,
+          "movable": true
+        },
+        {
+          "id": "crate",
+          "label": "상자",
+          "action": "storage",
+          "file": "furniture/x_crate.png",
+          "rect": [
+            0,
+            99,
+            32,
+            27
+          ],
+          "anchor": [
+            20,
+            138
+          ],
+          "collision": [
+            0,
+            117,
+            32,
+            9
+          ],
+          "z": 10,
+          "movable": true
+        },
+        {
+          "id": "plant",
+          "label": "화분",
+          "action": "water",
+          "file": "furniture/x_plant.png",
+          "rect": [
+            293,
+            70,
+            27,
+            56
+          ],
+          "anchor": [
+            300,
+            138
+          ],
+          "collision": [
+            293,
+            117,
+            27,
+            9
+          ],
+          "z": 10,
+          "movable": true
+        }
+      ],
+      "walkBand": [
+        20,
+        138,
+        300,
+        157
+      ],
+      "spawn": [
+        207,
+        151
+      ]
+    }
+  },
+  "limitations": [
+    "Overlapping furniture extracted as groups. Hidden areas reconstructed approximately, not original art.",
+    "Fixed wall decor and lighting remain baked; window sky/weather independent.",
+    "Prototype uses standing sprites; interaction actions are local demo, not finished animation or AI."
+  ],
+  "actorDisplaySize": [
+    48,
+    60
+  ],
+  "actorSourceSize": [
+    64,
+    80
+  ],
+  "items": "items/manifest.json"
+}
