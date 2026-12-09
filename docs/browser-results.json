@@ -1,0 +1,245 @@
+{
+  "storage": "mock",
+  "results": [
+    {
+      "test": "1280 entry & 10 icons",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 Room + single window",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 Beili room",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 Care stats",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 24 items",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 Room timer stopped on switch",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 profile draft image saved",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 draft not public",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 relationship saved",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 gallery multiple images",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 gallery nested folder & search",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 viewer zoom",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 viewer next image",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 LP uploaded local audio source",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 actual WAV audio play",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 LP pause",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 LP slot changed",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 dialogue draft excluded",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 approved pair first line",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 approved pair second line",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 dialogue cancelled on switch",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 Log entry rendered",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 Archive folder list",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 Calendar leap day selected",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 Trash local discovery",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 mock restored state",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 visitor cannot see editor",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 calendar month rendered",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 layout controls disabled",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 no uncaught errors",
+      "status": "PASS"
+    },
+    {
+      "test": "390 entry & 10 icons",
+      "status": "PASS"
+    },
+    {
+      "test": "390 Room + single window",
+      "status": "PASS"
+    },
+    {
+      "test": "390 Beili room",
+      "status": "PASS"
+    },
+    {
+      "test": "390 Care stats",
+      "status": "PASS"
+    },
+    {
+      "test": "390 24 items",
+      "status": "PASS"
+    },
+    {
+      "test": "390 Room timer stopped on switch",
+      "status": "PASS"
+    },
+    {
+      "test": "390 profile draft image saved",
+      "status": "PASS"
+    },
+    {
+      "test": "390 draft not public",
+      "status": "PASS"
+    },
+    {
+      "test": "390 relationship saved",
+      "status": "PASS"
+    },
+    {
+      "test": "390 gallery multiple images",
+      "status": "PASS"
+    },
+    {
+      "test": "390 gallery nested folder & search",
+      "status": "PASS"
+    },
+    {
+      "test": "390 viewer zoom",
+      "status": "PASS"
+    },
+    {
+      "test": "390 viewer next image",
+      "status": "PASS"
+    },
+    {
+      "test": "390 LP uploaded local audio source",
+      "status": "PASS"
+    },
+    {
+      "test": "390 actual WAV audio play",
+      "status": "PASS"
+    },
+    {
+      "test": "390 LP pause",
+      "status": "PASS"
+    },
+    {
+      "test": "390 LP slot changed",
+      "status": "PASS"
+    },
+    {
+      "test": "390 dialogue draft excluded",
+      "status": "PASS"
+    },
+    {
+      "test": "390 approved pair first line",
+      "status": "PASS"
+    },
+    {
+      "test": "390 approved pair second line",
+      "status": "PASS"
+    },
+    {
+      "test": "390 dialogue cancelled on switch",
+      "status": "PASS"
+    },
+    {
+      "test": "390 Log entry rendered",
+      "status": "PASS"
+    },
+    {
+      "test": "390 Archive folder list",
+      "status": "PASS"
+    },
+    {
+      "test": "390 Calendar leap day selected",
+      "status": "PASS"
+    },
+    {
+      "test": "390 Trash local discovery",
+      "status": "PASS"
+    },
+    {
+      "test": "390 mock restored state",
+      "status": "PASS"
+    },
+    {
+      "test": "390 visitor cannot see editor",
+      "status": "PASS"
+    },
+    {
+      "test": "390 calendar month rendered",
+      "status": "PASS"
+    },
+    {
+      "test": "390 layout controls disabled",
+      "status": "PASS"
+    },
+    {
+      "test": "390 no uncaught errors",
+      "status": "PASS"
+    }
+  ]
+}

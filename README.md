@@ -2,18 +2,24 @@
 
 Laplace Mechanical Engineering Division — interactive personal homepage.
 
-## Development baseline
+**Private development repository. Not production ready.** The approved V7 handoff is preserved in `prototype/`; `src/` contains the new local development layer. No paid services or public deployment have been configured.
 
-Use [PROJECT_SPEC](docs/PROJECT_SPEC.md) and [ACCEPTANCE_TESTS](docs/ACCEPTANCE_TESTS.md) as the approved requirements. See [development status](docs/DEVELOPMENT_STATUS.md). Keep the V7 desk geometry, artwork, Room and existing interactions intact. Do not use the incomplete Work implementation as the baseline.
+## Run locally
 
-## One-time import
+```sh
+python3 scripts/build_app.py
+python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
+```
 
-1. Upload the original `BEI-X_Work_Handoff.zip` to the repository root. SHA-256: `a18a9a6a971db2e38cb0c1f02a858ea3f377e6004e1da7d6b5c8fd9d86575d3e`.
-2. If GitHub Actions is available within your free allowance, manually run **Import approved V7 handoff** on `main`. Alternatively, in a local clone run `python3 scripts/import_handoff.py`, then commit `prototype/` and `references/` and push normally.
-3. The importer checks 597 original files against the approved inventory and imports 9 design references. It refuses to overwrite changed files. Confirm the resulting commit before starting implementation.
+Open `http://127.0.0.1:4173`. The build verifies every approved V7 file before creating `dist/index.html`. Only generated dist should be served, and only locally. Do not expose this development build to the internet: editor mode is deliberately local, not authentication. Browser storage is not shared with other visitors/devices.
 
-Once imported, open `prototype/index.html` locally (or serve the repository locally). This is the V7 prototype, not a production-ready site. Test PC/mobile and existing interactions before adding Profile and Gallery.
+## Development documentation
 
-## Constraints
+- [Approved requirements](docs/PROJECT_SPEC.md)
+- [Acceptance criteria](docs/ACCEPTANCE_TESTS.md)
+- [Current development status and test commands](docs/DEVELOPMENT_STATUS.md)
+- [Test scope](docs/DEVELOPMENT_TEST_SCOPE.md)
+- [Actual browser results](docs/browser-results.json)
+- [Approved asset inventory](docs/ASSET_INVENTORY.json)
 
-Private repository. No public deployment, paid upgrades, API secrets, or production authentication are configured. Do not commit personal credentials or unapproved private content. Visitor dialogue must use approved stored lines without AI requests.
+Original import is complete. `scripts/import_handoff.py` and the manual import workflow remain as reference for verifying the approved archive, not as normal development steps. Preserve all original assets, private reference material and existing Room features. Never commit secrets or deploy without approval. Visitor AI requests must remain zero.

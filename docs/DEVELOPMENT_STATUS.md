@@ -1,8 +1,48 @@
-# BEI-X development status
+# BEI-X 개발 현황 — V7 기반 로컬 통합 개발본
 
-- Source of truth: PROJECT_SPEC.md and ACCEPTANCE_TESTS.md.
-- Approved baseline: V7 handoff, not the incomplete Work application.
-- 597 V7 source/assets + 9 reference files are to be imported from the exact handoff ZIP.
-- GitHub private repository; no deployment, AI provider, billing, or production credentials configured.
-- First development milestone after import: verify desk/CRT/Room regression, then implement Profile, then Gallery.
-- No final acceptance tests are claimed by this repository setup.
+- 최종 기준: PROJECT_SPEC.md / ACCEPTANCE_TESTS.md.
+- 원본 `prototype/` 597개 파일의 SHA-256 및 크기 일치. 원본 이미지/HTML을 변경하지 않고 build_app.py로 검증한 뒤 개발 레이어를 합성한다.
+- 입장: CONNECT 타이핑과 9개 별표, 세션 건너뛰기. 인증이 아니며 카메라 줌 연출과 타건음은 아직 없음.
+- 데스크/CRT: V7 레이어·위치·클릭 동작 유지. 레이아웃 진단 버튼은 활성 UI에서 제외. 새 창은 기존 app/roomController를 공유하고 전환 시 Room 정리. 최소화는 바탕화면 복귀(열린 창 복원/다중 창은 미완).
+- Profile: PC 3단·모바일 세로, Beili/X/Relationship, 자유 기본 항목, 의상 이미지/순서, UDIMO, 소개/소지품, 음성, 관계 이미지/설명/타임라인 로컬 CRUD. 미등록 일러스트/설정은 빈 상태. 자유 테마/전용 아이콘·레어도 등 고유 UI는 미완.
+- Gallery: masonry, 폴더 경로/하위 경로, 검색/정렬, 복수 파일/대표/순서, 메타데이터, 확대/드래그/이전·다음/전체화면 및 다운로드 버튼. 폴더 편집, 작품 삭제 보관. 브라우저 로컬만. 썸네일 서버 최적화, 상세 일부 검수 미완.
+- Log/Archive: 텍스트/대화/인용/접기/스포일러/이미지 블록, 분류/태그/검색 및 자료 경로, 로컬 저장·편집·공개·삭제/복원. Archive 일반 첨부/표·문서 링크, Log Calendar 연결은 미완.
+- Calendar: 월 이동, KST 날짜, 일정, 매년 반복, D-day, 이미지/메모, 로컬 CRUD. 윤년 날짜 선택 확인. 비윤년 2/29 대체일 정책, 관련 링크/스티커/특수 장식 미완.
+- Trash: 별도 공개 이스터에그 및 로컬 발견 저장. 삭제 자료 배열은 공개 복사에서 제거. 서버 권한 검사는 아직 없음.
+- Music: 기존 5 LP 슬롯에 로컬 음원/표지·제목·가수 등록, 실제 Audio API 재생·정지, 슬롯 선택, 볼륨, seek, 반복. 팝업과 기존 레코드 회전 연결. 테스트 WAV만 사용; 승인 음원 미등록. 5개 넘는 곡/전체 재생목록·모든 외부 클릭 상태 동기화는 미완.
+- Room: V7 그대로 사용. 새 창 전환 시 RAF 종료. 승인 대사가 없으면 임시 대사 출력하지 않음. 수면/고형식/들어올리기 등 이전 한계 그대로. Room의 기존 저장·전체 가구 및 모션 시각 검증 미완.
+- Dialogue Studio: 로컬 편집 모드에서 수동 대화 세트 생성/수정/삭제, 행동·장소·날씨·시간·날짜 태그, 확률/재등장 제한, 순차 말풍선. 공개 대사만 재생. 실제 AI API, 서버 관리자 인증, 대사별 모션/감정 연동, 장기 중복 저장 미완.
+- Settings: 로컬 편집 모드, 프로그램별 작업본/공개본 복사, 삭제 보관/복원, 환경/클릭 효과. **인증 기능이 아니다.** 방문자 공개 사이트에 배포하지 말 것. 로컬 상태는 IndexedDB 데이터이며 서버/온라인 공유/백업은 미완.
+- Guestbook: 공용 서버 및 작성자 비밀번호 검증이 없으므로 아직 작성 기능을 열지 않음.
+
+## 실행 (로컬 전용)
+
+```sh
+python3 scripts/build_app.py
+python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
+```
+
+브라우저에서 http://127.0.0.1:4173 접속. CONNECT 후 CRT 아이콘. Settings의 로컬 편집 모드 시작 → 프로그램 선택 → 편집/작업본 저장 → 해당 프로그램 공개본에 반영. 다른 기기에 동기화되지 않는다. 개발본 자체를 공개 서버에 올리지 않는다.
+
+## 재현 가능한 검사
+
+Python Playwright 및 Chromium이 있는 환경에서:
+
+```sh
+python3 scripts/build_app.py
+node --check src/programs.js
+python3 tests/browser_smoke.py
+# 주소 접근이 차단된 환경에서만 (실제 IndexedDB 검사가 아님)
+BEIX_MOCK_STORAGE=1 python3 tests/browser_smoke.py
+```
+
+Chromium 경로는 CHROMIUM_PATH, 결과 위치는 BEIX_TEST_OUTPUT으로 변경 가능. 검사용 실제 생성 WAV/PNG만 사용한다. 테스트는 실제 브라우저 DOM 및 클릭, 오디오 재생, 공동 행동 중 대사, 로컬 모의 저장 복원을 확인한다. 주소 접근이 차단되어 이번 실행은 BEIX_MOCK_STORAGE=1. `docs/browser-results.json`은 이번 60개 검사 결과다. 실제 IndexedDB/서버 네트워크/배포/전체 수용 기준 검증이 아님. 이전 22개는 변경 전 V7 기본 검사이며 별도 집계한다.
+
+## 다음 중요 작업
+
+1. 인증·SQLite/D1·비공개/공개 API·공용 Guestbook·실제 저장/백업. 무료 정책 및 이용 자격 확인 후에만 외부 서비스 연결.
+2. 로컬 개발 편집 모드 대신 서버 인가를 강제하며 업로드 용량/형식 제한 및 스팸 대응. 개발 테스트 API 제거.
+3. 기존 모든 소품, 터치·키보드, Room 가구/아이템/모션, 320/360/430px 포함 실제 전수 회귀. 날씨 캐시와 입장·창 관리 마무리.
+4. Dialogue Studio 관리자 AI adapter 및 대사별 모션, 콘텐츠별 공개 정책, 완전한 관리자 디자인/에셋 편집·백업.
+
+배포/외부 계정 생성/유료 연결/자동 결제는 하지 않았다.

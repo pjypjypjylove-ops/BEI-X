@@ -10,6 +10,10 @@ s=(ROOT/'prototype/index.html').read_text()
 css=(ROOT/'src/programs.css').read_text()
 js=(ROOT/'src/programs.js').read_text()
 assert '</style>' in s and '</script></html>' in s
+old='function careSpeak(id,key){if(!care.dialogue)return;'
+new=old+'if(window.BEIX_DIALOGUE){window.BEIX_DIALOGUE.trigger({id,key,body,roomKey,paired:!!pair});return;}'
+assert s.count(old)==1, 'V7 dialogue hook changed'
+s=s.replace(old,new,1)
 s=s.replace('</style>', '</style><style>'+css+'</style>',1).replace('</script></html>','</script><script>'+js+'</script></html>',1)
 (ROOT/'dist').mkdir(exist_ok=True)
 (ROOT/'dist/index.html').write_text(s,encoding='utf-8')
