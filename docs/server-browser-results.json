@@ -1,0 +1,61 @@
+{
+  "transport": "Python HTTP bridge; mock visitor localStorage",
+  "results": [
+    {
+      "test": "desktop and mobile 10 icons",
+      "status": "PASS"
+    },
+    {
+      "test": "admin UI after server login",
+      "status": "PASS"
+    },
+    {
+      "test": "server draft saved",
+      "status": "PASS"
+    },
+    {
+      "test": "visitor cannot see draft",
+      "status": "PASS"
+    },
+    {
+      "test": "server publication",
+      "status": "PASS"
+    },
+    {
+      "test": "fresh visitor reads published content",
+      "status": "PASS"
+    },
+    {
+      "test": "guest post text only",
+      "status": "PASS"
+    },
+    {
+      "test": "admin reply visible",
+      "status": "PASS"
+    },
+    {
+      "test": "visitor password edit",
+      "status": "PASS"
+    },
+    {
+      "test": "room preserved",
+      "status": "PASS"
+    },
+    {
+      "test": "room stopped on switch",
+      "status": "PASS"
+    },
+    {
+      "test": "logout removes editor",
+      "status": "PASS"
+    },
+    {
+      "test": "no test API",
+      "status": "PASS"
+    },
+    {
+      "test": "no uncaught browser errors",
+      "status": "PASS"
+    }
+  ]
+}

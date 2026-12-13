@@ -23,3 +23,13 @@ Open `http://127.0.0.1:4173`. The build verifies every approved V7 file before c
 - [Approved asset inventory](docs/ASSET_INVENTORY.json)
 
 Original import is complete. `scripts/import_handoff.py` and the manual import workflow remain as reference for verifying the approved archive, not as normal development steps. Preserve all original assets, private reference material and existing Room features. Never commit secrets or deploy without approval. Visitor AI requests must remain zero.
+
+## Authenticated local server (new)
+
+```sh
+python3 scripts/server_build.py
+python3 server/app.py --setup  # first run only; enter password in your own terminal
+python3 server/app.py
+```
+
+The server binds to 127.0.0.1:4173 only. SQLite data and attachments live in `local-data/`. See [server implementation, backup/restore, actual test scope and limitations](docs/SERVER_STATUS.md). This is still **not a public deployment**. The old local preview remains available but is not the authenticated server build.

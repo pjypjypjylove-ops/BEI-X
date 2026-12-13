@@ -7,3 +7,9 @@ __pycache__/
 playwright-report/
 test-results/
 dist/
+local-data/
+local-data*/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.backup.zip
