@@ -1,0 +1,20 @@
+/* Only explicit theme overrides affect the original chrome; no desk geometry changes. */
+#scene[data-beix-design] .app{background:var(--beix-window,#e6dfeb);color:var(--beix-text,#292638)}
+#scene[data-beix-design] .app .bar{background:var(--beix-titlebar,#77718d);color:var(--beix-titletext,#ffffff)}
+#scene[data-beix-design] .app .bar button{background:var(--beix-titlebar,#77718d);color:var(--beix-titletext,#ffffff)}
+#scene[data-beix-design] .beixApp input[type=range],#scene[data-beix-design] .beixApp input[type=checkbox]{accent-color:var(--beix-accent,#8675a4)}
+#scene[data-beix-design] .beixApp .notice{border-left-color:var(--beix-accent,#b297c8)}
+#scene[data-beix-design-font] .beixApp,#scene[data-beix-design-font] .beixApp .content,#scene[data-beix-design-font] .beixApp h2,#scene[data-beix-design-font] .beixApp h3{font-family:var(--beix-font)!important}
+.beix-design-preview{position:relative;width:100%;aspect-ratio:824/464;overflow:hidden;isolation:isolate;background:#302d42;pointer-events:none}
+.beix-design-preview>img,.beix-design-preview>div{position:absolute;display:block;image-rendering:pixelated;object-fit:fill}
+.beix-design-preview .mini-crt{background-size:100% 100%;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(2,1fr);gap:4%;padding:6%;overflow:hidden;box-sizing:border-box}
+.beix-design-preview .mini-crt img{width:65%;align-self:center;justify-self:center;image-rendering:pixelated}
+.beix-design-colors{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}
+.beix-design-colors input[type=color]{height:35px;padding:2px!important}
+.beix-design-sample{border:1px solid #81758e;margin:8px 0;overflow:hidden}
+.beix-design-sample>div{padding:8px 12px;overflow-wrap:anywhere}
+.beix-design-slot{display:grid;grid-template-columns:minmax(80px,130px) minmax(0,1fr);gap:10px;align-items:center;margin:8px 0}
+.beix-design-slot img{max-width:100%;max-height:95px;object-fit:contain;image-rendering:pixelated;background:repeating-conic-gradient(#b2abb9 0% 25%,#dad6df 0% 50%) 0 0/12px 12px}
+.beix-design-slot input{max-width:100%;width:100%}
+.beix-design-preview{max-width:680px;margin-inline:auto}
+.beix-design-preview .mini-crt{padding:1.4%}

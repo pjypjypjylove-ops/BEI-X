@@ -7,8 +7,10 @@ from urllib.parse import urlsplit, parse_qs
 from datetime import datetime, timezone
 try:
     from .environment import CITIES, DEFAULT, valid_settings, WeatherCache
+    from .design import init_design, read_design, save_design
 except ImportError:
     from environment import CITIES, DEFAULT, valid_settings, WeatherCache
+    from design import init_design, read_design, save_design
 
 ROOT=Path(__file__).resolve().parents[1]
 MAX_BODY=32*1024*1024; MAX_FILE=8*1024*1024; MAX_STORAGE=256*1024*1024
@@ -83,6 +85,7 @@ class Store:
         self.db.execute('INSERT OR IGNORE INTO site VALUES(1,0,?,?)',(dumps(empty()),dumps(empty())));self.db.execute('INSERT OR IGNORE INTO settings VALUES(1,0)');self.db.commit()
         self.db.execute("CREATE TABLE IF NOT EXISTS environment(id INTEGER PRIMARY KEY CHECK(id=1), config TEXT NOT NULL)")
         self.db.execute("INSERT OR IGNORE INTO environment VALUES(1,?)",(dumps(DEFAULT),));self.db.commit()
+        init_design(self.db)
     def environment(self):
         v=json.loads(self.db.execute("SELECT config FROM environment WHERE id=1").fetchone()[0]);return v if valid_settings(v) else dict(DEFAULT)
     def save_environment(self,v):
@@ -179,6 +182,8 @@ class Handler(BaseHTTPRequestHandler):
                 admin=store.session(token);db=store.db
                 if method=='GET' and path in ('/','/index.html'):return self.respond(200,self.server.html,'text/html; charset=utf-8')
                 if method=='GET' and path=='/api/public/environment':return self.respond(200,store.environment())
+                if method=='GET' and path=='/api/public/design':
+                    design=read_design(db);return self.respond(200,{'revision':design['revision'],'public':design['public']})
                 if method=='GET' and path=='/api/public/site':return self.respond(200,store.public())
                 if method=='GET' and path=='/api/session':return self.respond(200,{'authenticated':admin})
                 if method=='POST' and path=='/api/login':
@@ -188,6 +193,11 @@ class Handler(BaseHTTPRequestHandler):
                 if path.startswith('/api/admin/'):
                     require(admin,'관리자 인증 필요',401)
                     if path=='/api/admin/environment' and method=='PUT':return self.respond(200,store.save_environment(v))
+                    if path=='/api/admin/design' and method=='GET':return self.respond(200,read_design(db))
+                    if path=='/api/admin/design' and method=='PUT':
+                        try:result=save_design(store,v,MAX_STORAGE)
+                        except ValueError as e:raise Error(400,str(e)) from None
+                        require(result is not None,'다른 디자인 편집본이 저장되었습니다. 다시 불러오세요.',409);return self.respond(200,result)
                     if path=='/api/admin/site' and method=='GET':return self.respond(200,store.site())
                     if path=='/api/admin/site' and method=='PUT':return self.respond(200,store.save(v))
                     if path=='/api/admin/guestbook' and method=='GET':return self.respond(200,{'entries':[store.guest_view(r,True) for r in db.execute('SELECT * FROM guest ORDER BY created DESC LIMIT 500')],'approval':bool(db.execute('SELECT approval FROM settings').fetchone()[0])})
@@ -209,7 +219,7 @@ class Handler(BaseHTTPRequestHandler):
                     db.commit();return self.respond(200,{'ok':True})
                 match=MEDIA.fullmatch(path)
                 if method=='GET' and match:
-                    require(admin or path in set(refs(store.public()['public'])),'파일을 찾을 수 없습니다.',404);r=db.execute('SELECT * FROM media WHERE id=?',(match[2],)).fetchone();require(r and r['mime'].startswith(match[1]+'/'),'파일을 찾을 수 없습니다.',404);data=(store.media/match[2]).read_bytes();size=len(data);requested=self.headers.get('Range')
+                    require(admin or path in set(refs(store.public()['public'])) or path in set(refs(read_design(db)['public'])),'파일을 찾을 수 없습니다.',404);r=db.execute('SELECT * FROM media WHERE id=?',(match[2],)).fetchone();require(r and r['mime'].startswith(match[1]+'/'),'파일을 찾을 수 없습니다.',404);data=(store.media/match[2]).read_bytes();size=len(data);requested=self.headers.get('Range')
                     if requested:
                         rg=re.fullmatch(r'bytes=(\d*)-(\d*)',requested)
                         if not rg or not (rg[1] or rg[2]):return self.respond(416,b'',r['mime'],extra={'Content-Range':f'bytes */{size}'})

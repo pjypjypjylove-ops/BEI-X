@@ -1,0 +1,65 @@
+{
+  "transport": "HTTP bridge, browser storage mock",
+  "results": [
+    {
+      "test": "visitor design editor absent",
+      "status": "PASS"
+    },
+    {
+      "test": "fixed slot count 31 and dynamic slots excluded",
+      "status": "PASS"
+    },
+    {
+      "test": "draft preview applies uploaded icon",
+      "status": "PASS"
+    },
+    {
+      "test": "draft does not change actual chrome",
+      "status": "PASS"
+    },
+    {
+      "test": "draft stored but not public",
+      "status": "PASS"
+    },
+    {
+      "test": "visitor remains original",
+      "status": "PASS"
+    },
+    {
+      "test": "published color and icon source applied",
+      "status": "PASS"
+    },
+    {
+      "test": "visitor receives published theme",
+      "status": "PASS"
+    },
+    {
+      "test": "wrong size rejected in UI",
+      "status": "PASS"
+    },
+    {
+      "test": "reset draft leaves published intact",
+      "status": "PASS"
+    },
+    {
+      "test": "publish reset restores exact icon and default chrome",
+      "status": "PASS"
+    },
+    {
+      "test": "logout removes design controls",
+      "status": "PASS"
+    },
+    {
+      "test": "no browser errors",
+      "status": "PASS"
+    },
+    {
+      "test": "visitor sync restores original theme",
+      "status": "PASS"
+    },
+    {
+      "test": "mobile editor fits viewport",
+      "status": "PASS"
+    }
+  ]
+}

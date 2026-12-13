@@ -8,6 +8,7 @@ import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from server.app import Store, refs, sniff, MAX_STORAGE, MAX_FILE, SCHEMA, validate, MEDIA
 from server.environment import valid_settings
+from server.design import validate_design, png_size, SLOTS, REF
 
 def sha(b): return hashlib.sha256(b).hexdigest()
 def backup(src,dest):
@@ -61,9 +62,11 @@ def restore(archive,dest):
                 clean=Store(fresh);schema=clean.db.execute("SELECT type,name,sql FROM sqlite_master WHERE name NOT LIKE 'sqlite_%' ORDER BY name").fetchall();clean.db.close()
             found=db.execute("SELECT type,name,sql FROM sqlite_master WHERE name NOT LIKE 'sqlite_%' ORDER BY name").fetchall()
             expected=[tuple(x) for x in schema]
-            legacy=[x for x in expected if x[1]!='environment']
-            if found not in (expected,legacy) or db.execute('PRAGMA integrity_check').fetchone()[0]!='ok':raise ValueError('Database schema or integrity mismatch')
-            if found==expected:
+            legacy=[x for x in expected if x[1] not in ('environment','design')]
+            predesign=[x for x in expected if x[1]!='design']
+            noenv=[x for x in expected if x[1]!='environment']
+            if found not in (expected,legacy,predesign,noenv) or db.execute('PRAGMA integrity_check').fetchone()[0]!='ok':raise ValueError('Database schema or integrity mismatch')
+            if any(x[1]=='environment' for x in found):
                 env=db.execute('SELECT id,config FROM environment').fetchall()
                 if len(env)!=1 or env[0][0]!=1 or not valid_settings(json.loads(env[0][1])):raise ValueError('Invalid environment settings')
             if db.execute('SELECT COUNT(*) FROM admin').fetchone()[0] or db.execute('SELECT COUNT(*) FROM sessions').fetchone()[0]:raise ValueError('Credentials must not be included')
@@ -78,6 +81,14 @@ def restore(archive,dest):
                 match=MEDIA.fullmatch(value)
                 if not match or match[1]!=kind or not types.get(match[2],'').startswith(kind+'/'):raise ValueError('Invalid media reference')
                 return value
+            if any(x[1]=='design' for x in found):
+                designs=db.execute('SELECT id,revision,draft,public FROM design').fetchall()
+                if len(designs)!=1 or designs[0][0]!=1 or type(designs[0][1]) is not int or designs[0][1]<0:raise ValueError('Invalid design state')
+                def design_media(slot,value):
+                    match=REF.fullmatch(value) if isinstance(value,str) else None
+                    if not match or types.get(match[1])!='image/png' or png_size((stage/'media'/match[1]).read_bytes())!=SLOTS[slot]:raise ValueError('Invalid design asset')
+                    return value
+                for raw in designs[0][2:]:validate_design(json.loads(raw),design_media)
             data=db.execute('SELECT revision,draft,public FROM site WHERE id=1').fetchall()
             if len(data)!=1 or type(data[0][0]) is not int or data[0][0]<0:raise ValueError('Invalid site state')
             for raw in data[0][1:]:validate(json.loads(raw),SCHEMA,media)

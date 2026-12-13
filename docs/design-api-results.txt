@@ -1,0 +1,9 @@
+test_design (__main__.DesignTests.test_design) ... ok
+test_design_validation (__main__.DesignTests.test_design_validation) ... ok
+test_design_backup (__main__.DesignTests.test_design_backup) ... ok
+test_png (__main__.DesignTests.test_png) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.505s
+
+OK
