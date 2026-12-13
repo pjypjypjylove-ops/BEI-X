@@ -1,0 +1,213 @@
+{
+  "mode": "mock storage",
+  "results": [
+    {
+      "test": "1280 no external chrome",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 aspect preserved",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 10 icons",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 81 independent keys",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 only clicked cap pressed",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 space sound",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 physical key sound",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 mouse left independent",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 mouse right independent",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 mouse wheel independent",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 wheel scroll click",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 blind half",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 blind closed",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 blind open",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 butterfly active",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 butterfly restores base",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 orrery active",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 orrery frame changes",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 settings controls",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 expanded CRT covers viewport",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 motion disabled",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 sound disabled",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 preferences saved",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 no white hover filter",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 reduced motion respected",
+      "status": "PASS"
+    },
+    {
+      "test": "1280 no script errors",
+      "status": "PASS"
+    },
+    {
+      "test": "390 no external chrome",
+      "status": "PASS"
+    },
+    {
+      "test": "390 aspect preserved",
+      "status": "PASS"
+    },
+    {
+      "test": "390 10 icons",
+      "status": "PASS"
+    },
+    {
+      "test": "390 81 independent keys",
+      "status": "PASS"
+    },
+    {
+      "test": "390 only clicked cap pressed",
+      "status": "PASS"
+    },
+    {
+      "test": "390 space sound",
+      "status": "PASS"
+    },
+    {
+      "test": "390 physical key sound",
+      "status": "PASS"
+    },
+    {
+      "test": "390 mouse left independent",
+      "status": "PASS"
+    },
+    {
+      "test": "390 mouse right independent",
+      "status": "PASS"
+    },
+    {
+      "test": "390 mouse wheel independent",
+      "status": "PASS"
+    },
+    {
+      "test": "390 wheel scroll click",
+      "status": "PASS"
+    },
+    {
+      "test": "390 blind half",
+      "status": "PASS"
+    },
+    {
+      "test": "390 blind closed",
+      "status": "PASS"
+    },
+    {
+      "test": "390 blind open",
+      "status": "PASS"
+    },
+    {
+      "test": "390 butterfly active",
+      "status": "PASS"
+    },
+    {
+      "test": "390 butterfly restores base",
+      "status": "PASS"
+    },
+    {
+      "test": "390 orrery active",
+      "status": "PASS"
+    },
+    {
+      "test": "390 orrery frame changes",
+      "status": "PASS"
+    },
+    {
+      "test": "390 settings controls",
+      "status": "PASS"
+    },
+    {
+      "test": "390 expanded CRT covers viewport",
+      "status": "PASS"
+    },
+    {
+      "test": "390 motion disabled",
+      "status": "PASS"
+    },
+    {
+      "test": "390 sound disabled",
+      "status": "PASS"
+    },
+    {
+      "test": "390 preferences saved",
+      "status": "PASS"
+    },
+    {
+      "test": "390 no white hover filter",
+      "status": "PASS"
+    },
+    {
+      "test": "390 reduced motion respected",
+      "status": "PASS"
+    },
+    {
+      "test": "390 no script errors",
+      "status": "PASS"
+    }
+  ]
+}

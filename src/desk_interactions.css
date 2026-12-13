@@ -1,0 +1,30 @@
+/* Full-viewport stage; all coordinates remain in the original 824 × 464 space. */
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#201e2c}
+body>main{width:100%;height:100vh;height:100dvh;max-width:none;padding:0!important;margin:0;display:grid;place-items:center;overflow:hidden}
+main>h1,main>.hint,main>.controls{display:none!important}
+#scene{width:min(100vw,calc(100vh * 824 / 464));width:min(100vw,calc(100dvh * 824 / 464));height:auto;aspect-ratio:824/464;max-width:none;margin:0;flex:none;grid-area:1/1}
+main>#status,main>.beix-tools{position:absolute;width:1px;height:1px;min-height:0;overflow:hidden;clip-path:inset(50%);margin:0;padding:0;white-space:nowrap}
+main>.beix-tools:focus-within{clip-path:none;position:fixed;width:auto;height:auto;right:8px;bottom:8px;z-index:1100;overflow:visible;background:#252334;padding:5px;gap:5px}
+#scene,.obj,.desktop,.desk-hit-map,.desk-shortcuts{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#scene img{-webkit-user-drag:none;user-select:none}
+#scene .app,#scene .app input,#scene .app textarea,#scene .app p,#scene .app article{user-select:text;-webkit-user-select:text}
+#scene .app button,#scene .app select{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#scene .obj:hover:not(.static){filter:none}
+#scene .obj:focus:not(:focus-visible),#scene .desktop button:focus:not(:focus-visible),.desk-hit:focus:not(:focus-visible){outline:none}
+#scene .obj:focus-visible,#scene .desktop button:focus-visible{outline:1px dashed #88b8b2;outline-offset:1px}
+#scene .desktop button:hover{background:#50476655}
+.desk-hit-map{position:absolute;overflow:visible;pointer-events:none;display:block;touch-action:none}
+.desk-hit{fill:transparent;stroke:transparent;stroke-width:.55;pointer-events:all;cursor:pointer;outline:none;touch-action:none}
+.desk-hit:hover{fill:#29213515}.desk-hit:focus-visible{stroke:#6eb2aa;fill:#27203328;outline:none}
+.desk-hit.desk-pressed{fill:#30213b75;stroke:#3d304b55}
+.desk-art-motion{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated}
+.desk-blind{position:absolute;pointer-events:none;overflow:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .45s steps(12,end);image-rendering:pixelated}
+.desk-blind canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
+.desk-shortcuts{position:absolute;right:1.1%;bottom:1.1%;z-index:95;display:flex;gap:4px;opacity:0;transition:opacity .18s}
+.desk-shortcuts:hover,.desk-shortcuts:focus-within{opacity:1}
+.desk-shortcuts button{font-size:clamp(9px,1.1cqw,13px);padding:3px 6px;color:#d8d0e1;background:#292438dd;border:1px solid #796f87;border-radius:2px}
+@media(hover:none),(max-width:650px){.desk-shortcuts{opacity:.85;right:1%;bottom:1%;gap:3px}.desk-shortcuts button{font-size:10px;padding:2px 4px}}
+/* The expanded CRT fills the viewport without decorative outer margins. */
+.screen.expand{left:0!important;top:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;z-index:1000!important}
+#scene:has(.screen.expand) .desk-shortcuts{display:none}
+@media(prefers-reduced-motion:reduce){.desk-blind,.desk-shortcuts{transition:none!important}}
