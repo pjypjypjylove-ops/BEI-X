@@ -1,0 +1,10 @@
+test_api_and_persistence (__main__.WeatherTests.test_api_and_persistence) ... ok
+test_cache_failure_and_recovery (__main__.WeatherTests.test_cache_failure_and_recovery) ... ok
+test_codes (__main__.WeatherTests.test_codes) ... ok
+test_concurrent_cache (__main__.WeatherTests.test_concurrent_cache) ... ok
+test_old_database_migration (__main__.WeatherTests.test_old_database_migration) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.764s
+
+OK

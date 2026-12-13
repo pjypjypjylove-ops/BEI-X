@@ -1,0 +1,62 @@
+{
+  "transport": "HTTP bridge, browser storage mock",
+  "upstream": "fixture",
+  "results": [
+    {
+      "test": "approved default night/rain preserved",
+      "status": "PASS"
+    },
+    {
+      "test": "visitor has no admin controls",
+      "status": "PASS"
+    },
+    {
+      "test": "admin saves default and auto weather applies",
+      "status": "PASS"
+    },
+    {
+      "test": "fresh visitor inherits shared defaults",
+      "status": "PASS"
+    },
+    {
+      "test": "server cache shared by visitors",
+      "status": "PASS"
+    },
+    {
+      "test": "personal manual weather and time independent",
+      "status": "PASS"
+    },
+    {
+      "test": "visitor does not alter shared default",
+      "status": "PASS"
+    },
+    {
+      "test": "admin unaffected by visitor",
+      "status": "PASS"
+    },
+    {
+      "test": "reset to published environment",
+      "status": "PASS"
+    },
+    {
+      "test": "time uses KST and manual weather stays clear",
+      "status": "PASS"
+    },
+    {
+      "test": "Room uses shared environment and renders",
+      "status": "PASS"
+    },
+    {
+      "test": "Room disposed",
+      "status": "PASS"
+    },
+    {
+      "test": "admin controls removed on logout",
+      "status": "PASS"
+    },
+    {
+      "test": "no page errors",
+      "status": "PASS"
+    }
+  ]
+}

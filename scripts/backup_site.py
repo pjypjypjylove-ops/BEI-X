@@ -7,6 +7,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from server.app import Store, refs, sniff, MAX_STORAGE, MAX_FILE, SCHEMA, validate, MEDIA
+from server.environment import valid_settings
 
 def sha(b): return hashlib.sha256(b).hexdigest()
 def backup(src,dest):
@@ -59,7 +60,12 @@ def restore(archive,dest):
             with tempfile.TemporaryDirectory() as fresh:
                 clean=Store(fresh);schema=clean.db.execute("SELECT type,name,sql FROM sqlite_master WHERE name NOT LIKE 'sqlite_%' ORDER BY name").fetchall();clean.db.close()
             found=db.execute("SELECT type,name,sql FROM sqlite_master WHERE name NOT LIKE 'sqlite_%' ORDER BY name").fetchall()
-            if [tuple(x) for x in schema]!=found or db.execute('PRAGMA integrity_check').fetchone()[0]!='ok':raise ValueError('Database schema or integrity mismatch')
+            expected=[tuple(x) for x in schema]
+            legacy=[x for x in expected if x[1]!='environment']
+            if found not in (expected,legacy) or db.execute('PRAGMA integrity_check').fetchone()[0]!='ok':raise ValueError('Database schema or integrity mismatch')
+            if found==expected:
+                env=db.execute('SELECT id,config FROM environment').fetchall()
+                if len(env)!=1 or env[0][0]!=1 or not valid_settings(json.loads(env[0][1])):raise ValueError('Invalid environment settings')
             if db.execute('SELECT COUNT(*) FROM admin').fetchone()[0] or db.execute('SELECT COUNT(*) FROM sessions').fetchone()[0]:raise ValueError('Credentials must not be included')
             rows=db.execute('SELECT id,mime,size FROM media').fetchall();ids={x[0] for x in rows}
             if ids!={p.name for p in (stage/'media').iterdir()}:raise ValueError('Media inventory mismatch')

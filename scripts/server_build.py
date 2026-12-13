@@ -4,6 +4,7 @@ import subprocess,sys
 ROOT=Path(__file__).resolve().parents[1]
 subprocess.run([sys.executable,str(ROOT/'scripts/build_app.py')],check=True)
 s=(ROOT/'dist/index.html').read_text()
+s=s.replace('</script><script>/* Shared fixed-city environment settings;', '</script><script>window.BEIX_SERVER_MODE=true;/* Shared fixed-city environment settings;',1)
 # Edits target only the new program layer, not original image data or Room.
 def replace(old,new):
     global s
@@ -16,7 +17,7 @@ replace(".test(s), validAudio=s=>typeof s==='string'&&", ".test(s)), validAudio=
 replace("[A-Za-z0-9+/=]+$/.test(s);\nfunction openDB", "[A-Za-z0-9+/=]+$/.test(s));\nfunction openDB")
 start=s.index('async function commit(next){');end=s.index('\nasync function change',start)
 s=s[:start]+"async function commit(next){return saveServer(next)}"+s[end:]
-start=s.index("note(c,'개발용 로컬 모드입니다.");end=s.index("for(const [id,label] of",start)
+start=s.index("note(c,'개발용 로컬 모드입니다.");end=s.index("window.BEIX_ENVIRONMENT?.settings",start)
 s=s[:start]+"note(c,'로컬 서버 모드 · 관리자 인증 및 공용 저장');authControls(c);"+s[end:]
 replace('모든 작업본을 로컬 공개본에 반영','모든 작업본을 서버 공개본에 반영')
 replace('현재 브라우저의 공개본을 변경할까요?','모든 프로그램의 공개본을 변경할까요?')

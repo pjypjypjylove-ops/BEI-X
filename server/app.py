@@ -1,10 +1,14 @@
-"""Local BEI-X server. Python stdlib, SQLite, loopback only. No external services."""
+"""Local BEI-X server. Python stdlib, SQLite, loopback only. Optional preset-city weather."""
 import argparse, base64, binascii, getpass, hashlib, hmac, http.cookies, json, os, re, secrets, sqlite3, threading, time
 from collections import defaultdict, deque
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit, parse_qs
 from datetime import datetime, timezone
+try:
+    from .environment import CITIES, DEFAULT, valid_settings, WeatherCache
+except ImportError:
+    from environment import CITIES, DEFAULT, valid_settings, WeatherCache
 
 ROOT=Path(__file__).resolve().parents[1]
 MAX_BODY=32*1024*1024; MAX_FILE=8*1024*1024; MAX_STORAGE=256*1024*1024
@@ -77,6 +81,12 @@ class Store:
         self.lock=threading.RLock();self.rates=defaultdict(deque);self.db=sqlite3.connect(self.path/'site.sqlite3',check_same_thread=False);self.db.row_factory=sqlite3.Row
         self.db.executescript('''PRAGMA journal_mode=WAL; CREATE TABLE IF NOT EXISTS admin(id INTEGER PRIMARY KEY CHECK(id=1),salt TEXT NOT NULL,hash TEXT NOT NULL); CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY,expires INTEGER NOT NULL); CREATE TABLE IF NOT EXISTS site(id INTEGER PRIMARY KEY CHECK(id=1),revision INTEGER NOT NULL,draft TEXT NOT NULL,public TEXT NOT NULL); CREATE TABLE IF NOT EXISTS media(id TEXT PRIMARY KEY,mime TEXT NOT NULL,size INTEGER NOT NULL); CREATE TABLE IF NOT EXISTS guest(id TEXT PRIMARY KEY,nickname TEXT NOT NULL,body TEXT NOT NULL,secret INTEGER NOT NULL,salt TEXT NOT NULL,hash TEXT NOT NULL,status TEXT NOT NULL,reply TEXT NOT NULL,created TEXT NOT NULL); CREATE TABLE IF NOT EXISTS settings(id INTEGER PRIMARY KEY CHECK(id=1),approval INTEGER NOT NULL);''')
         self.db.execute('INSERT OR IGNORE INTO site VALUES(1,0,?,?)',(dumps(empty()),dumps(empty())));self.db.execute('INSERT OR IGNORE INTO settings VALUES(1,0)');self.db.commit()
+        self.db.execute("CREATE TABLE IF NOT EXISTS environment(id INTEGER PRIMARY KEY CHECK(id=1), config TEXT NOT NULL)")
+        self.db.execute("INSERT OR IGNORE INTO environment VALUES(1,?)",(dumps(DEFAULT),));self.db.commit()
+    def environment(self):
+        v=json.loads(self.db.execute("SELECT config FROM environment WHERE id=1").fetchone()[0]);return v if valid_settings(v) else dict(DEFAULT)
+    def save_environment(self,v):
+        require(valid_settings(v),"환경 설정 오류");self.db.execute("UPDATE environment SET config=? WHERE id=1",(dumps(v),));self.db.commit();return v
     def setup(self,p):
         require(password_ok(p),'관리자 비밀번호는 10~128자입니다.'); require(not self.db.execute('SELECT 1 FROM admin').fetchone(),'이미 설정됨',409)
         salt=secrets.token_bytes(16);self.db.execute('INSERT INTO admin VALUES(1,?,?)',(salt.hex(),password_hash(p,salt)));self.db.commit()
@@ -162,9 +172,13 @@ class Handler(BaseHTTPRequestHandler):
             require(self.headers.get('Host') in self.server.hosts,'허용되지 않은 호스트',403)
             path=urlsplit(self.path).path;store=self.server.store;token=self.cookie();peer=self.client_address[0]
             v=self.body() if method!='GET' else None
+            if method=='GET' and path=='/api/weather':
+                q=parse_qs(urlsplit(self.path).query);values=q.get('city',[]);require(len(values)==1 and values[0] in CITIES,'지원하지 않는 도시')
+                return self.respond(200,self.server.weather.get(values[0]))
             with store.lock:
                 admin=store.session(token);db=store.db
                 if method=='GET' and path in ('/','/index.html'):return self.respond(200,self.server.html,'text/html; charset=utf-8')
+                if method=='GET' and path=='/api/public/environment':return self.respond(200,store.environment())
                 if method=='GET' and path=='/api/public/site':return self.respond(200,store.public())
                 if method=='GET' and path=='/api/session':return self.respond(200,{'authenticated':admin})
                 if method=='POST' and path=='/api/login':
@@ -173,6 +187,7 @@ class Handler(BaseHTTPRequestHandler):
                     db.execute('DELETE FROM sessions WHERE token=?',(hashlib.sha256(token.encode()).hexdigest(),));db.commit();return self.respond(200,{'authenticated':False},cookie='beix_session=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0')
                 if path.startswith('/api/admin/'):
                     require(admin,'관리자 인증 필요',401)
+                    if path=='/api/admin/environment' and method=='PUT':return self.respond(200,store.save_environment(v))
                     if path=='/api/admin/site' and method=='GET':return self.respond(200,store.site())
                     if path=='/api/admin/site' and method=='PUT':return self.respond(200,store.save(v))
                     if path=='/api/admin/guestbook' and method=='GET':return self.respond(200,{'entries':[store.guest_view(r,True) for r in db.execute('SELECT * FROM guest ORDER BY created DESC LIMIT 500')],'approval':bool(db.execute('SELECT approval FROM settings').fetchone()[0])})
@@ -210,7 +225,7 @@ class Handler(BaseHTTPRequestHandler):
         except Exception:self.respond(500,{'error':'서버 처리 실패'})
 
 def make_server(store,html,port=4173):
-    srv=ThreadingHTTPServer(('127.0.0.1',port),Handler);p=srv.server_port;srv.store=store;srv.html=html;srv.hosts={f'127.0.0.1:{p}',f'localhost:{p}'};srv.origins={'http://'+h for h in srv.hosts};return srv
+    srv=ThreadingHTTPServer(('127.0.0.1',port),Handler);p=srv.server_port;srv.store=store;srv.weather=WeatherCache();srv.html=html;srv.hosts={f'127.0.0.1:{p}',f'localhost:{p}'};srv.origins={'http://'+h for h in srv.hosts};return srv
 
 def main():
     os.umask(0o077)
