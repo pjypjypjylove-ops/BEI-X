@@ -1,0 +1,13 @@
+test_disabled_by_default (__main__.ProtocolTests.test_disabled_by_default) ... ok
+test_malformed_completion (__main__.ProtocolTests.test_malformed_completion) ... ok
+test_payload_and_single_call (__main__.ProtocolTests.test_payload_and_single_call) ... ok
+test_rejects_oversize_before_call (__main__.ProtocolTests.test_rejects_oversize_before_call) ... ok
+test_wrong_speaker (__main__.ProtocolTests.test_wrong_speaker) ... ok
+test_import_auth_csrf_and_no_side_effects (__main__.ImportTests.test_import_auth_csrf_and_no_side_effects) ... ok
+test_import_invalid (__main__.ImportTests.test_import_invalid) ... ok
+test_cloud_fixture_existing_admin_gate (__main__.ImportTests.test_cloud_fixture_existing_admin_gate) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.614s
+
+OK

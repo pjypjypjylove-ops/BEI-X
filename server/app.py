@@ -214,6 +214,12 @@ class Handler(BaseHTTPRequestHandler):
                 if path.startswith('/api/admin/'):
                     require(admin,'관리자 인증 필요',401)
                     if path=='/api/admin/dialogue-ai' and method=='GET':return self.respond(200,{**ai.read_ai(db),'enabled':self.server.ai_provider.enabled,'limit':ai.DAILY_LIMIT})
+                    if path=='/api/admin/dialogue-ai/import' and method=='POST':
+                        require(type(v) is dict and set(v)=={'kind','text'} and v['kind'] in ai.KINDS and type(v['text']) is str and len(v['text'])<=16000,'대사 입력 오류')
+                        store.throttle(('dialogue-import',peer),30,60)
+                        try:lines=ai.validate_lines(json.loads(v['text']),v['kind'])
+                        except (ValueError,TypeError,KeyError):raise Error(400,'JSON 또는 화자/대사 형식을 확인하세요.') from None
+                        return self.respond(200,{'lines':lines})
                     if path=='/api/admin/dialogue-ai' and method=='PUT':
                         result=ai.save_config(db,v);require(result is not None,'다른 설정이 저장되었습니다.',409);return self.respond(200,result)
                     if path=='/api/admin/dialogue-ai/history/clear' and method=='POST':
