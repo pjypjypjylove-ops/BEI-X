@@ -5,14 +5,52 @@ let settings={sound:true,volume:.38,motion:true,blind:0};
 try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&typeof v==='object'){settings.sound=v.sound!==false;settings.motion=v.motion!==false;settings.volume=Number.isFinite(v.volume)?Math.min(1,Math.max(0,v.volume)):.38;settings.blind=[0,1,2].includes(v.blind)?v.blind:0;}}catch{}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(settings))}catch{}}
 const ns='http://www.w3.org/2000/svg', svg=(tag)=>document.createElementNS(ns,tag), canvas=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c}, ctx=c=>{const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingEnabled=false;return x};
-let ac=null,lastSound=0,serial=0;
-// Short original synthesized mechanical clicks, not streamed/recorded sound assets.
-function sound(kind='key'){
+let ac=null,lastSound=-Infinity,serial=0,master=null;
+const samples=new Map();
+// Mechanical impact model: filtered noise, housing resonance and key return.
+// No pitched oscillator or repeating musical note. Original synthesis.
+function mechanicalSample(rate,group,variant){
+ const key=['key','space','wide'].includes(group),space=group==='space',wide=group==='wide';
+ let seed=(0x9e3779b9^((variant+1)*0x45d9f3b)^((group.length+1)*0x27d4eb2d))>>>0;
+ const rnd=()=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return (seed>>>0)/4294967296};
+ const a=new Float32Array(Math.ceil(rate*(key?.088:group==='wheel'?.020:.036)));
+ function band(hz,q){const w=2*Math.PI*Math.min(hz,rate*.42)/rate,alpha=Math.sin(w)/(2*q),d=1+alpha,b=alpha/d,c=-2*Math.cos(w)/d,e=(1-alpha)/d;let x1=0,x2=0,y1=0,y2=0;return x=>{const y=b*(x-x2)-c*y1-e*y2;x2=x1;x1=x;y2=y1;y1=y;return y}}
+ function impact(at,level,returning=false){
+  const jitter=.94+rnd()*.12;
+  const body=band((space?260:wide?410:group==='key'?540:group==='wheel'?1250:1050)*jitter,space?1.05:.85);
+  const shell=band((space?960:wide?1250:group==='key'?1650:group==='wheel'?2450:2850)*jitter,1.05);
+  const edge=band((key?3500:5100)*jitter,.8);
+  const offset=Math.round(at*rate),n=Math.min(a.length-offset,Math.ceil(rate*(key?.034:.018)));
+  for(let i=0;i<n;i++){
+   const t=i/rate,noise=rnd()*2-1,attack=Math.min(1,t/.00018),end=Math.min(1,(n-i)/(rate*.002));
+   const strike=noise*attack*Math.exp(-t/(key?.00155:.00072));
+   const low=body(strike),mid=shell(strike),high=edge(strike);
+   const tick=(key?.17:.39)*strike;
+   a[offset+i]+=level*end*(tick+(key?(returning?.37:.85):.19)*low+(key?.67:.78)*mid+(key?.34:.65)*high);
+  }
+ }
+ impact(.0015,1);
+ if(key){impact(.0055+rnd()*.002,space?.27:wide?.21:.13);impact(.043+rnd()*.014,space?.48:.38,true)}
+ else if(group!=='wheel')impact(.016+rnd()*.005,.28,true);
+ let peak=0;for(const v of a)peak=Math.max(peak,Math.abs(v));
+ const gain=(key?.72:.57)/Math.max(.001,peak);for(let i=0;i<a.length;i++)a[i]*=gain;
+ return a;
+}
+function sound(kind='key',code=''){
  if(!settings.sound||settings.volume<=0||document.hidden)return;
- try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ac||=new AC();if(ac.state==='suspended')ac.resume().catch(()=>{});const now=ac.currentTime;if(now-lastSound<.012&&lastSound!==0)return;lastSound=now;const duration=kind==='key'?.047:kind==='wheel'?.026:.032, count=Math.ceil(ac.sampleRate*duration),buffer=ac.createBuffer(1,count,ac.sampleRate),a=buffer.getChannelData(0),f=kind==='key'?620+((serial++%5)-2)*64:kind==='right'?1050:kind==='wheel'?1520:1180;let smooth=0;for(let i=0;i<count;i++){const t=i/ac.sampleRate,noise=Math.random()*2-1;smooth=.72*smooth+.28*noise;const env=Math.exp(-t/(kind==='key'?.009:.005));a[i]=env*(.42*(noise-smooth)+.30*Math.sin(2*Math.PI*f*t)+.12*Math.sin(2*Math.PI*f*2.17*t));}const src=ac.createBufferSource(),g=ac.createGain();src.buffer=buffer;g.gain.value=settings.volume*.24;src.connect(g);g.connect(ac.destination);src.start();src.onended=()=>{src.disconnect();g.disconnect()};}catch{}
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  if(!ac){ac=new AC();master=ac.createDynamicsCompressor();master.threshold.value=-18;master.knee.value=12;master.ratio.value=4;master.attack.value=.002;master.release.value=.045;master.connect(ac.destination)}
+  if(ac.state==='suspended')ac.resume().catch(()=>{});
+  const now=ac.currentTime;if(now-lastSound<.008)return;lastSound=now;
+  const group=kind!=='key'?kind:code==='Space'?'space':/^(Enter|Backspace|Shift|NumpadEnter)/.test(code)?'wide':'key';
+  const v=serial++%8,k=group+':'+v;let buffer=samples.get(k);
+  if(!buffer){const a=mechanicalSample(ac.sampleRate,group,v);buffer=ac.createBuffer(1,a.length,ac.sampleRate);buffer.getChannelData(0).set(a);samples.set(k,buffer)}
+  const src=ac.createBufferSource(),g=ac.createGain();src.buffer=buffer;g.gain.value=settings.volume*(kind==='key'?.48:.39);src.connect(g);g.connect(master);src.start();src.onended=()=>{src.disconnect();g.disconnect()};
+ }catch{}
 }
 const keyMap=new Map(), pressedTimers=new WeakMap();
-function pulse(el,kind){if(!el)return;sound(kind);el.classList.add('desk-pressed');clearTimeout(pressedTimers.get(el));pressedTimers.set(el,setTimeout(()=>el.classList.remove('desk-pressed'),115));}
+function pulse(el,kind){if(!el)return;sound(kind,el.dataset.control);el.classList.add('desk-pressed');clearTimeout(pressedTimers.get(el));pressedTimers.set(el,setTimeout(()=>el.classList.remove('desk-pressed'),115));}
 function mapFor(name){const b=box(name),el=svg('svg');el.classList.add('desk-hit-map');el.setAttribute('viewBox',`0 0 ${b[2]} ${b[3]}`);el.setAttribute('role','group');el.setAttribute('aria-label',name==='keyboard'?'책상 키보드 개별 키':'책상 마우스 개별 버튼');pos(el,b);el.style.zIndex=String(Number(layers[name].style.zIndex)+1);S.append(el);return el;}
 function region(parent,points,label,code,kind){const p=svg('polygon');p.setAttribute('points',points.map(v=>v.join(',')).join(' '));p.classList.add('desk-hit');p.setAttribute('role','button');p.setAttribute('tabindex','0');p.setAttribute('aria-label',label);p.dataset.control=code;parent.append(p);p.addEventListener('click',e=>{e.stopPropagation();pulse(p,kind)});p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();pulse(p,kind)}});p.addEventListener('contextmenu',e=>e.preventDefault());return p;}
 const kb=mapFor('keyboard');
@@ -31,7 +69,7 @@ const right=region(mouse,[[20,1],[27,2],[34,8],[25,9],[23,6]],'마우스 오른�
 const wheel=region(mouse,[[15,1],[18,1],[25,7],[23,9],[17,4]],'마우스 휠 클릭','wheel','wheel');
 mouse.addEventListener('wheel',e=>{if(!mouse.contains(e.target))return;e.preventDefault();pulse(wheel,'wheel')},{passive:false});
 right.addEventListener('pointerdown',e=>{if(e.button===2){e.preventDefault();pulse(right,'right')}});
-document.addEventListener('keydown',e=>{if(e.defaultPrevented||e.repeat||e.isComposing||e.ctrlKey||e.metaKey||e.altKey||document.querySelector('.beix-entrance')||e.target?.closest?.('.desk-hit')||e.target?.matches?.('input[type=password]'))return;if(e.key?.length===1||['Enter','Backspace','Tab','Escape','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){const k=keyMap.get(e.code);if(k&&!screen.classList.contains('expand'))pulse(k,'key');else sound('key')}},false);
+document.addEventListener('keydown',e=>{if(e.defaultPrevented||e.repeat||e.isComposing||e.ctrlKey||e.metaKey||e.altKey||document.querySelector('.beix-entrance')||e.target?.closest?.('.desk-hit')||e.target?.matches?.('input[type=password]'))return;if(e.key?.length===1||['Enter','Backspace','Tab','Escape','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){const k=keyMap.get(e.code);if(k&&!screen.classList.contains('expand'))pulse(k,'key');else sound('key',e.code)}},false);
 // The outer prop remains available for its original accessible name; caps/buttons handle their own clicks.
 const originalFx=playClickFx;playClickFx=function(n){if(['keyboard','mouse','blind_cord','shelf_dome','shelf_orrery'].includes(n))return;return originalFx(n)};
 // Actual descending slats, textured from a fixed strip of the original wall; preserve window frame and pull cord.
