@@ -1,0 +1,45 @@
+{
+  "transport": "Python HTTP bridge; mock visitor localStorage",
+  "results": [
+    {
+      "test": "visitor cannot see AI panel",
+      "status": "PASS"
+    },
+    {
+      "test": "provider disabled by default",
+      "status": "PASS"
+    },
+    {
+      "test": "config persisted",
+      "status": "PASS"
+    },
+    {
+      "test": "generated scene still private",
+      "status": "PASS"
+    },
+    {
+      "test": "edited dialogue only in draft",
+      "status": "PASS"
+    },
+    {
+      "test": "public remains empty before approval",
+      "status": "PASS"
+    },
+    {
+      "test": "explicit publication",
+      "status": "PASS"
+    },
+    {
+      "test": "mobile private history loaded",
+      "status": "PASS"
+    },
+    {
+      "test": "mobile panel fits viewport",
+      "status": "PASS"
+    },
+    {
+      "test": "no uncaught browser errors",
+      "status": "PASS"
+    }
+  ]
+}

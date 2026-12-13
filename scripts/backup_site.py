@@ -9,6 +9,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from server.app import Store, refs, sniff, MAX_STORAGE, MAX_FILE, SCHEMA, validate, MEDIA
 from server.environment import valid_settings
 from server.design import validate_design, png_size, SLOTS, REF
+from server.dialogue_ai import validate_backup as validate_ai_backup
 
 def sha(b): return hashlib.sha256(b).hexdigest()
 def backup(src,dest):
@@ -65,7 +66,10 @@ def restore(archive,dest):
             legacy=[x for x in expected if x[1] not in ('environment','design')]
             predesign=[x for x in expected if x[1]!='design']
             noenv=[x for x in expected if x[1]!='environment']
-            if found not in (expected,legacy,predesign,noenv) or db.execute('PRAGMA integrity_check').fetchone()[0]!='ok':raise ValueError('Database schema or integrity mismatch')
+            variants=(expected,legacy,predesign,noenv)
+            variants=variants+tuple([x for x in v if x[1]!='dialogue_ai'] for v in variants)
+            if found not in variants or db.execute('PRAGMA integrity_check').fetchone()[0]!='ok':raise ValueError('Database schema or integrity mismatch')
+            if any(x[1]=='dialogue_ai' for x in found):validate_ai_backup(db)
             if any(x[1]=='environment' for x in found):
                 env=db.execute('SELECT id,config FROM environment').fetchall()
                 if len(env)!=1 or env[0][0]!=1 or not valid_settings(json.loads(env[0][1])):raise ValueError('Invalid environment settings')

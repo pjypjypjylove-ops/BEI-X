@@ -8,9 +8,11 @@ from datetime import datetime, timezone
 try:
     from .environment import CITIES, DEFAULT, valid_settings, WeatherCache
     from .design import init_design, read_design, save_design
+    from . import dialogue_ai as ai
 except ImportError:
     from environment import CITIES, DEFAULT, valid_settings, WeatherCache
     from design import init_design, read_design, save_design
+    import dialogue_ai as ai
 
 ROOT=Path(__file__).resolve().parents[1]
 MAX_BODY=32*1024*1024; MAX_FILE=8*1024*1024; MAX_STORAGE=256*1024*1024
@@ -86,6 +88,7 @@ class Store:
         self.db.execute("CREATE TABLE IF NOT EXISTS environment(id INTEGER PRIMARY KEY CHECK(id=1), config TEXT NOT NULL)")
         self.db.execute("INSERT OR IGNORE INTO environment VALUES(1,?)",(dumps(DEFAULT),));self.db.commit()
         init_design(self.db)
+        ai.init_ai(self.db)
     def environment(self):
         v=json.loads(self.db.execute("SELECT config FROM environment WHERE id=1").fetchone()[0]);return v if valid_settings(v) else dict(DEFAULT)
     def save_environment(self,v):
@@ -178,6 +181,24 @@ class Handler(BaseHTTPRequestHandler):
             if method=='GET' and path=='/api/weather':
                 q=parse_qs(urlsplit(self.path).query);values=q.get('city',[]);require(len(values)==1 and values[0] in CITIES,'지원하지 않는 도시')
                 return self.respond(200,self.server.weather.get(values[0]))
+            if path=='/api/admin/dialogue-ai/generate' and method=='POST':
+                with store.lock:
+                    require(store.session(token),'관리자 인증 필요',401)
+                    request=ai.validate_request(v);require(self.server.ai_provider.enabled,'로컬 AI가 미연결 상태입니다.',503)
+                    require(self.server.ai_lock.acquire(blocking=False),'이전 생성이 진행 중입니다.',429)
+                    try:
+                        require(ai.reserve(store.db),'하루 생성 한도에 도달했습니다.',429)
+                        config=ai.read_ai(store.db)['config']
+                    except Exception:
+                        self.server.ai_lock.release();raise
+                try:
+                    try:lines=ai.validate_lines(self.server.ai_provider.generate(config,request),request['kind'])
+                    except (RuntimeError,ValueError,KeyError,TypeError):raise Error(502,'AI 응답이 올바르지 않습니다. 수동 작성 또는 다시 시도하세요.') from None
+                    with store.lock:
+                        require(store.session(token),'관리자 인증 필요',401)
+                        ai.record(store.db,request,lines);remaining=ai.read_ai(store.db)['remaining']
+                    return self.respond(200,{'lines':lines,'remaining':remaining})
+                finally:self.server.ai_lock.release()
             with store.lock:
                 admin=store.session(token);db=store.db
                 if method=='GET' and path in ('/','/index.html'):return self.respond(200,self.server.html,'text/html; charset=utf-8')
@@ -192,6 +213,11 @@ class Handler(BaseHTTPRequestHandler):
                     db.execute('DELETE FROM sessions WHERE token=?',(hashlib.sha256(token.encode()).hexdigest(),));db.commit();return self.respond(200,{'authenticated':False},cookie='beix_session=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0')
                 if path.startswith('/api/admin/'):
                     require(admin,'관리자 인증 필요',401)
+                    if path=='/api/admin/dialogue-ai' and method=='GET':return self.respond(200,{**ai.read_ai(db),'enabled':self.server.ai_provider.enabled,'limit':ai.DAILY_LIMIT})
+                    if path=='/api/admin/dialogue-ai' and method=='PUT':
+                        result=ai.save_config(db,v);require(result is not None,'다른 설정이 저장되었습니다.',409);return self.respond(200,result)
+                    if path=='/api/admin/dialogue-ai/history/clear' and method=='POST':
+                        require(v=={});require(not self.server.ai_lock.locked(),'생성 중에는 기록을 지울 수 없습니다.',409);ai.clear_history(db);return self.respond(200,{'ok':True})
                     if path=='/api/admin/environment' and method=='PUT':return self.respond(200,store.save_environment(v))
                     if path=='/api/admin/design' and method=='GET':return self.respond(200,read_design(db))
                     if path=='/api/admin/design' and method=='PUT':
@@ -235,7 +261,7 @@ class Handler(BaseHTTPRequestHandler):
         except Exception:self.respond(500,{'error':'서버 처리 실패'})
 
 def make_server(store,html,port=4173):
-    srv=ThreadingHTTPServer(('127.0.0.1',port),Handler);p=srv.server_port;srv.store=store;srv.weather=WeatherCache();srv.html=html;srv.hosts={f'127.0.0.1:{p}',f'localhost:{p}'};srv.origins={'http://'+h for h in srv.hosts};return srv
+    srv=ThreadingHTTPServer(('127.0.0.1',port),Handler);p=srv.server_port;srv.store=store;srv.weather=WeatherCache();srv.ai_provider=ai.LocalProvider();srv.ai_lock=threading.Lock();srv.html=html;srv.hosts={f'127.0.0.1:{p}',f'localhost:{p}'};srv.origins={'http://'+h for h in srv.hosts};return srv
 
 def main():
     os.umask(0o077)
