@@ -1,0 +1,40 @@
+name: Publish BEI-X visitor preview
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/visitor-preview.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: beix-pages
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out verified preview source
+        uses: actions/checkout@v4
+        with:
+          ref: 971a1d5f6e981a41cf2e759b925fa45f3f46f443
+          persist-credentials: false
+      - name: Build visitor-only preview
+        run: python3 scripts/public_preview.py
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload visitor-only artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public-preview
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@v4
